@@ -16,7 +16,7 @@
   <meta name="robots" content="noindex,nofollow">
   {% endif %}
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'{% if jekyll.environment == 'production' %} https://www.googletagmanager.com{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://img.youtube.com{% if jekyll.environment == 'production' %} https://www.google-analytics.com https://region1.google-analytics.com{% endif %}; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'{% if jekyll.environment == 'production' %} https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com{% endif %}; font-src 'self' data:; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'{% if jekyll.environment == 'production' %} https://www.googletagmanager.com{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://img.youtube.com{% if jekyll.environment == 'production' %} https://www.google-analytics.com https://region1.google-analytics.com{% endif %}; media-src 'self'{% for media_host in site.security.media_hosts %} {{ media_host }}{% endfor %}; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'{% if jekyll.environment == 'production' %} https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com{% endif %}; font-src 'self' data:; form-action 'self'; upgrade-insecure-requests">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v=20261027-header-logo-transparent-v1">
   <link rel="stylesheet" href="{{ '/assets/css/responsive-polish.css' | relative_url }}?v=20261029-mobile-nav-theme-contrast-v1">
@@ -66,7 +66,7 @@
     ]
   }
   </script>
-</head>
+  <link rel="stylesheet" href="{{ '/assets/css/clp-interactive-learning.css' | relative_url }}?v=20261214-interactive-learning-v1">\n</head>
 <body class="{% if page.url == '/' %}home-page{% endif %}">
     {% include header.html %}
   <main id="main-content">{{ content }}</main>
@@ -74,5 +74,5 @@
   {% include analytics-consent.html %}
   <script src="{{ '/assets/js/analytics-consent.js' | relative_url }}?v=20261023-clp-privacy-first-v1" defer></script>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
-</body>
+  <script src="{{ '/assets/js/clp-interactive-learning.js' | relative_url }}?v=20261214-interactive-learning-v1" defer></script>\n</body>
 </html>
