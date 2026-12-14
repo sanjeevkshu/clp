@@ -26,14 +26,15 @@
   <meta property="og:title" content="{% if page.url == '/' %}CLP — Learn. Apply. Evolve.{% else %}{{ page.title | escape }} | CLP{% endif %}">
   <meta property="og:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
   <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:image" content="{{ '/assets/images/clp-card-atlas.jpg' | absolute_url }}">
-  <meta property="og:image:alt" content="CLP — Continuous Learning &amp; Progressive Evolution">
+  {% assign social_image = page.image | default: '/assets/images/clp-card-atlas.jpg' | absolute_url %}
+  <meta property="og:image" content="{{ social_image }}">
+  <meta property="og:image:alt" content="{{ page.image_alt | default: 'CLP — Continuous Learning &amp; Progressive Evolution' | escape }}">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% if page.url == '/' %}CLP — Learn. Apply. Evolve.{% else %}{{ page.title | escape }} | CLP{% endif %}">
   <meta name="twitter:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
-  <meta name="twitter:image" content="{{ '/assets/images/clp-card-atlas.jpg' | absolute_url }}">
-  <meta name="twitter:image:alt" content="CLP — Continuous Learning &amp; Progressive Evolution">
+  <meta name="twitter:image" content="{{ social_image }}">
+  <meta name="twitter:image:alt" content="{{ page.image_alt | default: 'CLP — Continuous Learning &amp; Progressive Evolution' | escape }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
