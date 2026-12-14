@@ -66,7 +66,7 @@ else:
 if MODE == "production" and (ROOT / "perspective" / "index.html").exists(): fail("Production build must not generate the unpublished legacy /perspective/ route")
 if sitemap_file.exists():
     sitemap = sitemap_file.read_text(encoding="utf-8"); urls = re.findall(r"<loc>(.*?)</loc>", sitemap); paths = [urlparse(url).path.rstrip("/") or "/" for url in urls]
-    for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/"):
+    for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/", "/learn/conversations/", "/learn/conversations/ai-agents-foundations/"):
         if (route.rstrip("/") or "/") not in paths: fail(f"Sitemap missing required route: {route}")
     if any("/previews/" in url for url in urls): fail("Sitemap must not include pull-request preview URLs")
     if any(urlparse(url).path.rstrip("/") == "/interactive-learning-preview" for url in urls): fail("Sitemap must not include the noindex interactive learning preview")
