@@ -208,6 +208,9 @@
         setText(el("[data-quiz-pie-total]"), state.answers.length + "/10");
         setText(el("[data-quiz-correct-count]"), correctCount);
         setText(el("[data-quiz-incorrect-count]"), incorrectCount);
+        const answerTotal = state.answers.length || 1;
+        setText(el("[data-quiz-correct-percent]"), Math.round(correctCount / answerTotal * 100) + "%");
+        setText(el("[data-quiz-incorrect-percent]"), Math.round(incorrectCount / answerTotal * 100) + "%");
         const scoreVisual = el("[data-quiz-score-visual]");
         scoreVisual.style.setProperty("--score-value", percentage + "%");
         setText(el("[data-quiz-score-value]"), percentage + "%");
@@ -222,27 +225,29 @@
         });
         const breakdown = el("[data-quiz-breakdown]");
         breakdown.replaceChildren();
-        Object.entries(groups).forEach(([id, value]) => {
+        state.quiz.topics.forEach((topicItem) => {
+          const value = groups[topicItem.topicId] || { right: 0, total: 0 };
+          const score = value.total ? Math.round(value.right / value.total * 100) : 0;
           const row = document.createElement("div");
           row.className = "clp-quiz__topic-result";
-          const topic = state.quiz.topics.find((item) => item.topicId === id)?.label || id;
-          const score = Math.round(value.right / value.total * 100);
+          row.setAttribute("role", "listitem");
           const label = document.createElement("div");
           label.className = "clp-quiz__topic-label";
-          setText(label, topic);
-          const meter = document.createElement("div");
-          meter.className = "clp-quiz__topic-meter";
-          meter.setAttribute("role", "meter");
-          meter.setAttribute("aria-label", topic + " performance");
-          meter.setAttribute("aria-valuemin", "0");
-          meter.setAttribute("aria-valuemax", "100");
-          meter.setAttribute("aria-valuenow", String(score));
+          setText(label, topicItem.label);
+          const track = document.createElement("div");
+          track.className = "clp-quiz__topic-track";
+          track.setAttribute("role", "meter");
+          track.setAttribute("aria-label", topicItem.label + " accuracy");
+          track.setAttribute("aria-valuemin", "0");
+          track.setAttribute("aria-valuemax", "100");
+          track.setAttribute("aria-valuenow", String(score));
           const fill = document.createElement("span");
+          fill.className = "clp-quiz__topic-fill";
           fill.style.width = score + "%";
-          meter.append(fill);
+          track.append(fill);
           const valueText = document.createElement("strong");
-          setText(valueText, score + "% · " + value.right + "/" + value.total);
-          row.append(label, meter, valueText);
+          setText(valueText, value.total ? score + "% · " + value.right + "/" + value.total : "No questions");
+          row.append(label, track, valueText);
           breakdown.append(row);
         });
 
