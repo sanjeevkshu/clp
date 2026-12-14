@@ -70,7 +70,6 @@
         "a"
       ],
       "explanation": "An agent is organized around pursuing a goal through steps, decisions and, where permitted, actions. A conversational interface alone does not make a system an agent.",
-      "hint": "Focus on what the system does after it has understood the request.",
       "points": 1
     },
     {
@@ -101,7 +100,6 @@
         "a"
       ],
       "explanation": "Planning decomposes a larger goal into manageable steps, considers dependencies and helps the agent decide what to do next. It does not remove the need to verify changing information.",
-      "hint": "Consider how a complex outcome becomes a sequence of smaller actions.",
       "points": 1
     },
     {
@@ -132,7 +130,6 @@
         "a"
       ],
       "explanation": "A permitted integration lets the agent query the system that holds the current order record. The model should not invent live operational data from its training.",
-      "hint": "Identify where the authoritative status is stored and how software can access it.",
       "points": 1
     },
     {
@@ -163,7 +160,6 @@
         "a"
       ],
       "explanation": "A consequential financial action should be bounded by authorization and an appropriate human approval step, with enough information to make the decision.",
-      "hint": "Think about who is accountable for authorizing an irreversible financial action.",
       "points": 1
     },
     {
@@ -194,7 +190,6 @@
         "a"
       ],
       "explanation": "An agent should use new observations to update its state and choose an appropriate next action. A plan is a guide that may need revision as conditions change.",
-      "hint": "A plan should respond to evidence gathered while carrying out the task.",
       "points": 1
     },
     {
@@ -225,7 +220,6 @@
         "a"
       ],
       "explanation": "Tool access must respect the permissions of the connected system. The agent should stop, explain the limitation and request an authorized route rather than bypassing controls.",
-      "hint": "A failed permission check is a boundary, not a puzzle to evade.",
       "points": 1
     },
     {
@@ -256,7 +250,6 @@
         "a"
       ],
       "explanation": "A public organizational statement can create reputational, legal and operational consequences. It should be reviewed by an accountable person before publication.",
-      "hint": "Compare the consequences if the agent makes a mistake and the action becomes public.",
       "points": 1
     },
     {
@@ -287,7 +280,6 @@
         "a"
       ],
       "explanation": "A safe task boundary defines the objective, scope, permitted tools and data, approval requirements and conditions under which the agent must stop or ask for help.",
-      "hint": "Consider both what the agent should achieve and what it is allowed to do.",
       "points": 1
     },
     {
@@ -318,7 +310,6 @@
         "a"
       ],
       "explanation": "Conflicting results require source evaluation: authority, timestamp, scope and metric definitions may explain the difference. The agent should communicate unresolved uncertainty.",
-      "hint": "The numbers may differ because the sources measure different things or were updated at different times.",
       "points": 1
     },
     {
@@ -349,7 +340,6 @@
         "a"
       ],
       "explanation": "Operational reliability is demonstrated through representative testing and monitored outcomes, including failures, exceptions and human interventions—not persuasive wording or feature counts.",
-      "hint": "Look for observable outcomes across real tasks, including cases that did not go well.",
       "points": 1
     }
   ],
