@@ -19,6 +19,8 @@ video_banner:
     playsInline: true
     controls: false
     preload: metadata
+  presentation:
+    overlay: quiz
   accessibility:
     label: AI Agents knowledge check introduction
     decorative: true
