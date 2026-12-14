@@ -13,11 +13,11 @@ Only render media URLs approved in site.security.media_hosts. Cloudinary is curr
   <video class="clp-video-banner__media" {% if config.playback.autoplay and config.playback.muted and config.accessibility.respectReducedMotion != false %}autoplay{% endif %} {% if config.playback.muted %}muted{% endif %} {% if config.playback.loop %}loop{% endif %} {% if config.playback.playsInline %}playsinline{% endif %} {% if config.playback.controls %}controls{% endif %} preload="{{ config.playback.preload | default: 'metadata' }}" poster="{{ config.media.poster | relative_url }}" aria-hidden="{% if config.accessibility.decorative %}true{% else %}false{% endif %}">
     {% for source in config.media.sources %}
       {% assign source_host = source.src | split: '/' | slice: 0, 3 | join: '/' %}
-      {% if source.src contains 'https://' and site.security.media_hosts contains source_host %}
+      {% if source.src contains 'https://res.cloudinary.com/clp/video/upload/' and site.security.media_hosts contains source_host %}
       <source src="{{ source.src | escape }}" type="{{ source.type | escape }}">
       {% elsif source.src contains 'http://' %}
       {% comment %}Insecure media URLs are intentionally rejected.{% endcomment %}
-      {% elsif source.src contains 'https://' == false %}
+      {% elsif source.src contains 'https://' == false and source.src contains '//' == false %}
       <source src="{{ source.src | relative_url | escape }}" type="{{ source.type | escape }}">
       {% endif %}
     {% endfor %}
