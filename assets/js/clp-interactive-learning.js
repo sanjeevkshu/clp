@@ -200,17 +200,6 @@
         const max = state.answers.reduce((sum, answer) => sum + (answer?.max || 0), 0);
         const percentage = max ? Math.round(total / max * 100) : 0;
         setText(el("[data-quiz-score]"), percentage + "% — " + total + " of " + max + " points");
-        const correctCount = state.answers.filter((answer) => answer?.correct).length;
-        const incorrectCount = state.answers.length - correctCount;
-        const pie = el("[data-quiz-pie]");
-        pie.style.setProperty("--correct-value", (state.answers.length ? correctCount / state.answers.length * 100 : 0) + "%");
-        pie.setAttribute("aria-label", "Answer distribution: " + correctCount + " correct and " + incorrectCount + " incorrect out of " + state.answers.length + " questions");
-        setText(el("[data-quiz-pie-total]"), state.answers.length + "/10");
-        setText(el("[data-quiz-correct-count]"), correctCount);
-        setText(el("[data-quiz-incorrect-count]"), incorrectCount);
-        const answerTotal = state.answers.length || 1;
-        setText(el("[data-quiz-correct-percent]"), Math.round(correctCount / answerTotal * 100) + "%");
-        setText(el("[data-quiz-incorrect-percent]"), Math.round(incorrectCount / answerTotal * 100) + "%");
         const scoreVisual = el("[data-quiz-score-visual]");
         scoreVisual.style.setProperty("--score-value", percentage + "%");
         setText(el("[data-quiz-score-value]"), percentage + "%");
