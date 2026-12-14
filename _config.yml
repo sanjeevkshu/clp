@@ -6,7 +6,7 @@ lang: "en"
 markdown: kramdown
 permalink: pretty
 exclude: [README.md, AGENTS.md, Gemfile, Gemfile.lock, docs, skills, vendor]
-plugins: []
+plugins: []\n\n# Explicitly approved external media origins; empty until a host is approved.\nsecurity:\n  media_hosts: []
 
 # Public analytics identifiers; no credentials or secrets are stored here.
 # Collection is enabled only on production and only after visitor opt-in.
