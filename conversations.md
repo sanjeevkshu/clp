@@ -36,7 +36,7 @@ faq_items:
 ---
 {% include video-banner.html config=page.video_banner %}
 <section class="section" id="conversation-quizzes" aria-labelledby="conversation-quizzes-title">
-  <div class="section-heading"><div><p class="eyebrow">START A CONVERSATION</p><h2 id="conversation-quizzes-title">Explore. Reflect. Learn.</h2><p class="section-subtitle">Each card connects a CLP learning article with a short, formative knowledge check.</p></div></div>
+  <div class="section-heading"><div><h1 id="conversation-quizzes-title">CLP Conversations</h1><p class="eyebrow">START A CONVERSATION</p><h2>Explore. Reflect. Learn.</h2><p class="section-subtitle">Each card connects a CLP learning article with a short, formative knowledge check.</p></div></div>
   <div class="conversation-card-grid">
     <article class="conversation-card">
       <a class="conversation-card__image" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}" aria-label="Open AI Agents foundations knowledge check"><img src="{{ '/assets/images/clp-ai-agents-quiz-banner.svg' | relative_url }}" alt="A learner exploring an AI workflow with a human review checkpoint" loading="lazy"></a>
