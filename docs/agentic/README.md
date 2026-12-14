@@ -12,7 +12,10 @@
 - [Digital assets and media](digital-assets.md)
 - [QA, release, and deployment safety](qa-and-release.md)
 - [SEO, GEO, AIO, and AI readiness](ai-readiness.md)
-- [Analytics measurement and consent](analytics-measurement.md)\n- [Decision log and open questions](decisions.md)
+- [Analytics measurement and consent](analytics-measurement.md)
+- [Decision log and open questions](decisions.md)
+- [Interactive learning capabilities](interactive-learning-capabilities.md) — responsive video banner, quiz engine, learner insight and benchmark governance.
+- [Industry benchmark register](benchmark-register.md) — source provenance, expiry and refresh process.
 
 ## Portable skills
 Skills are plain Markdown with a small YAML front matter header. They contain task-specific checklists and acceptance criteria and do not depend on a model API or a proprietary agent framework.
@@ -28,12 +31,12 @@ Skills are plain Markdown with a small YAML front matter header. They contain ta
 - [AI readiness skill](../../skills/ai-readiness/SKILL.md)
 
 ## How to use this pack with any AI model
-1. Give the model `AGENTS.md` and this handbook first.
-2. Provide only the relevant skill(s), the task, acceptance criteria, and the current branch/PR.
-3. Ask it to inspect source and current CI state before acting; do not ask it to rely on unverified memory.
-4. Require a plan and list of files to change before broad refactors.
+1. Give the model AGENTS.md and this handbook first.
+2. Provide only the relevant skill(s), task, acceptance criteria, and current branch/PR.
+3. Ask it to inspect source and current CI state before acting; do not rely on unverified memory.
+4. Require a plan and list of files before broad refactors.
 5. Require evidence-based reporting: exact revision, commands/checks, results, deployment link, and remaining uncertainty.
-6. After a durable decision or pattern change, update the docs/skill and decision log in the same PR.
+6. After a durable decision or pattern change, update docs/skill and decision log in the same PR.
 
 ## Source-of-truth hierarchy
 1. Current repository source and configuration.
@@ -42,26 +45,24 @@ Skills are plain Markdown with a small YAML front matter header. They contain ta
 4. Open PRs and unmerged changes, clearly labeled as proposed.
 5. Chat history, summaries, generated suggestions, and model inference.
 
-If documentation and implementation disagree, do not silently choose one. Inspect the code, identify the discrepancy, and update the relevant documentation in the same approved change.
+If documentation and implementation disagree, do not silently choose one. Inspect code, identify discrepancy, and update relevant documentation in the same approved change.
 
 ## Status vocabulary
 - **Verified:** inspected in current source or validated by a named check at a specific revision.
-- **Implemented, not yet preview-verified:** code is committed but the latest preview has not yet been confirmed.
+- **Implemented, not yet preview-verified:** code is committed but latest preview has not been confirmed.
 - **Proposed:** recommended future direction, not current implementation.
 - **Open question:** requires product-owner input or additional evidence.
 
 ## Mandatory documentation synchronization
 
-Every implementation PR must use the [documentation synchronization skill](../../skills/documentation-sync/SKILL.md). Keep README, agentic specifications, relevant skills, and release instructions aligned with actual code and workflows. Record what changed and the evidence checked in the PR. Do not confuse build success with visual verification or production verification.
-
+Every implementation PR must use the [documentation synchronization skill](../../skills/documentation-sync/SKILL.md). Keep README, agentic specifications, relevant skills, and release instructions aligned with actual code and workflows. Record what changed and evidence checked in the PR. Do not confuse build success with visual verification or production verification.
 
 ### Theme-aware logo assets
-The shared header and footer use the approved dark/light Vriksha PNG pair and swap according to the active theme. See the design-language and digital-assets documents for the implementation contract and validation requirements.
-
+The shared header and footer use the approved dark/light Vriksha PNG pair and swap according to the active theme. See design-language and digital-assets documents for implementation contract and validation requirements.
 
 ## Public webmaster dashboard and analytics integration
 - [Technical design](../WEBMASTER-DASHBOARD-DATA-PLAN.md) — architecture, trust boundaries, WIF identity, data contract, publication safety and rollout sequence.
 - [Functional inventory and acceptance matrix](public-analytics-dashboard-functional-inventory.md) — capability-by-capability current/planned status and release gates.
 - [Privacy/security contract](public-analytics-dashboard.md) and [portable implementation skill](../../skills/public-analytics-dashboard/SKILL.md).
 
-The dashboard shell and manual federation validation workflow are merged to `master`; the owner reports the validation workflow now succeeds after the audience fix. The follow-on `feature/dashboard-data-refresh` PR adds aggregate refresh and publication. The manual validation workflow is not the refresh pipeline. Verify the PR head, credential-free test workflow, exact-SHA preview, publication approval gate, and first successful refresh before describing the dashboard as live.
+The dashboard shell and manual federation validation workflow are merged to master; the owner reports the validation workflow now succeeds after the audience fix. The follow-on dashboard data refresh must be verified independently. The manual validation workflow is not the refresh pipeline. Verify the exact workflow run, credential-free tests, publication approval gate and first successful refresh before describing the dashboard as live.

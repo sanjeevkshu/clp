@@ -40,9 +40,11 @@ for html_file in html_files:
         except json.JSONDecodeError as exc: fail(f"{rel}: invalid JSON-LD ({exc})")
     robots = " ".join(parser.meta.get("robots", [])).lower()
     is_dashboard = rel == "dashboard/index.html"
-    if is_dashboard:
-        if "noindex" not in robots: fail(f"{rel}: dashboard must be noindex")
-        if "index" in robots.replace("noindex", ""): fail(f"{rel}: dashboard must not contain an index directive")
+    is_interactive_preview = rel == "interactive-learning-preview/index.html"
+    if is_dashboard or is_interactive_preview:
+        page_label = "dashboard" if is_dashboard else "interactive learning preview"
+        if "noindex" not in robots: fail(f"{rel}: {page_label} must be noindex")
+        if "index" in robots.replace("noindex", ""): fail(f"{rel}: {page_label} must not contain an index directive")
     elif MODE == "preview":
         if "noindex" not in robots: fail(f"{rel}: preview build must include robots noindex")
     elif MODE == "production":
@@ -64,12 +66,32 @@ else:
 if MODE == "production" and (ROOT / "perspective" / "index.html").exists(): fail("Production build must not generate the unpublished legacy /perspective/ route")
 if sitemap_file.exists():
     sitemap = sitemap_file.read_text(encoding="utf-8"); urls = re.findall(r"<loc>(.*?)</loc>", sitemap); paths = [urlparse(url).path.rstrip("/") or "/" for url in urls]
-    for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/"):
+    for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/", "/learn/conversations/", "/learn/conversations/ai-agents-foundations/", "/learn/conversations/2026-general-knowledge-outlook/"):
         if (route.rstrip("/") or "/") not in paths: fail(f"Sitemap missing required route: {route}")
     if any("/previews/" in url for url in urls): fail("Sitemap must not include pull-request preview URLs")
+    if any(urlparse(url).path.rstrip("/") == "/interactive-learning-preview" for url in urls): fail("Sitemap must not include the noindex interactive learning preview")
     if any(urlparse(url).path.rstrip("/") == "/perspective" for url in urls): fail("Sitemap must not include the unpublished legacy /perspective/ route")
     if any(urlparse(url).path.rstrip("/").rstrip("/") == "/dashboard" for url in urls): fail("Sitemap must not include /dashboard/")
     if any(urlparse(url).path.endswith((".txt", ".xml")) for url in urls): fail("Sitemap must not list robots.txt or sitemap.xml")
+# Conversations release routes must ship their page-specific artwork and social metadata.
+conversations_page = ROOT / "learn" / "conversations" / "index.html"
+agents_page = ROOT / "learn" / "conversations" / "ai-agents-foundations" / "index.html"
+general_knowledge_page = ROOT / "learn" / "conversations" / "2026-general-knowledge-outlook" / "index.html"
+for page_path, asset_path in (
+    (conversations_page, "assets/images/clp-conversation-hero.png"),
+    (agents_page, "assets/images/clp-ai-agents-quiz-hero.png"),
+    (general_knowledge_page, "assets/images/clp-2026-knowledge-check-hero.png"),
+):
+    if not page_path.exists():
+        fail(f"Missing required Conversations route: {page_path.relative_to(ROOT)}")
+        continue
+    if not (ROOT / asset_path).is_file() or (ROOT / asset_path).stat().st_size == 0:
+        fail(f"Missing or empty page artwork: {asset_path}")
+    page_text = page_path.read_text(encoding="utf-8")
+    if asset_path not in page_text:
+        fail(f"{page_path.relative_to(ROOT)}: rendered page does not reference {asset_path}")
+    if asset_path not in page_text and "og:image" in page_text:
+        fail(f"{page_path.relative_to(ROOT)}: page-specific social image is not reflected in rendered metadata")
 if ERRORS:
     print("CLP SEO validation FAILED:")
     for error in ERRORS: print(f" - {error}")

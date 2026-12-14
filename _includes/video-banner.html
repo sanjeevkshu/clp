@@ -1,0 +1,40 @@
+{% comment %}
+CLP Video Banner
+Usage: {% include video-banner.html config=page.video_banner %}
+Only render media URLs approved in site.security.media_hosts. Cloudinary is currently the approved external native-video origin.
+{% endcomment %}
+{% assign config = include.config %}
+{% if config and config.enabled != false %}
+<section class="clp-video-banner{% if config.presentation.overlay %} clp-video-banner--{{ config.presentation.overlay | slugify }}{% endif %}" aria-label="{{ config.accessibility.label | default: config.content.eyebrow | default: 'Featured video' | escape }}">
+  {% if config.media.poster %}
+  <div class="clp-video-banner__poster" role="img" aria-label="{{ config.media.posterAlt | default: config.content.headline | default: 'Featured video' | escape }}" style="background-image:url('{{ config.media.poster | relative_url }}')"></div>
+  {% endif %}
+  {% if config.media.mode == "native" and config.media.sources.size > 0 %}
+  <video data-video-fallback class="clp-video-banner__media" {% if config.playback.autoplay and config.playback.muted and config.accessibility.respectReducedMotion != false %}autoplay{% endif %} {% if config.playback.muted %}muted{% endif %} {% if config.playback.loop %}loop{% endif %} {% if config.playback.playsInline %}playsinline{% endif %} {% if config.playback.controls %}controls{% endif %} preload="{{ config.playback.preload | default: 'metadata' }}" poster="{{ config.media.poster | relative_url }}" aria-hidden="{% if config.accessibility.decorative %}true{% else %}false{% endif %}">
+    {% for source in config.media.sources %}
+      {% assign source_host = source.src | split: '/' | slice: 0, 3 | join: '/' %}
+      {% if source.src contains 'https://res.cloudinary.com/clp/video/upload/' and site.security.media_hosts contains source_host %}
+      <source src="{{ source.src | escape }}" type="{{ source.type | escape }}">
+      {% elsif source.src contains 'http://' %}
+      {% comment %}Insecure media URLs are intentionally rejected.{% endcomment %}
+      {% elsif source.src contains 'https://' == false and source.src contains '//' == false %}
+      <source src="{{ source.src | relative_url | escape }}" type="{{ source.type | escape }}">
+      {% endif %}
+    {% endfor %}
+    {% if config.media.captions %}<track kind="captions" src="{{ config.media.captions | relative_url }}" srclang="{{ config.media.captionLanguage | default: 'en' | escape }}" label="{{ config.media.captionLabel | default: 'English' | escape }}">{% endif %}
+  </video>
+  {% endif %}
+  <div class="clp-video-banner__shade" aria-hidden="true"></div>
+  {% if config.accessibility.pauseControl and config.playback.autoplay %}
+  <button class="clp-video-banner__motion" type="button" data-video-toggle aria-pressed="false">Pause background video</button>
+  {% endif %}
+  {% if config.content %}
+  <div class="clp-video-banner__content">
+    {% if config.content.eyebrow %}<p class="clp-video-banner__eyebrow">{{ config.content.eyebrow | escape }}</p>{% endif %}
+    {% if config.content.headline %}<h1>{{ config.content.headline | escape }}</h1>{% endif %}
+    {% if config.content.description %}<p>{{ config.content.description | escape }}</p>{% endif %}
+    {% if config.content.cta.label and config.content.cta.url %}<a class="btn btn-primary" href="{{ config.content.cta.url | relative_url }}">{{ config.content.cta.label | escape }}</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}

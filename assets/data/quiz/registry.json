@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "categories": [
+    {
+      "categoryId": "artificial-intelligence",
+      "label": "Artificial Intelligence",
+      "articleIds": [
+        "ai-agents"
+      ]
+    },
+    {
+      "categoryId": "general-knowledge",
+      "label": "General Knowledge & Strategic Outlook",
+      "articleIds": []
+    }
+  ],
+  "quizzes": [
+    {
+      "quizId": "ai-agents-foundations",
+      "categoryId": "artificial-intelligence",
+      "articleId": "ai-agents",
+      "articleTitle": "AI Agents",
+      "articleUrl": "/learn/ai-agents/",
+      "quizFile": "ai-agents-foundations.json",
+      "status": "published"
+    },
+    {
+      "quizId": "2026-general-knowledge-outlook",
+      "categoryId": "general-knowledge",
+      "articleId": null,
+      "articleTitle": "2026 General Knowledge & Strategic Outlook",
+      "articleUrl": null,
+      "quizFile": "2026-general-knowledge-outlook.json",
+      "status": "published"
+    }
+  ]
+}

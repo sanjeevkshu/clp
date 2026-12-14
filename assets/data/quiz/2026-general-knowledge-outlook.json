@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.0",
+  "quizId": "2026-general-knowledge-outlook",
+  "version": "1.0.0",
+  "status": "published",
+  "title": "2026 General Knowledge & Strategic Outlook",
+  "category": {
+    "id": "general-knowledge",
+    "label": "General Knowledge & Strategic Outlook"
+  },
+  "article": null,
+  "settings": {
+    "questionSelection": "all",
+    "shuffleQuestions": false,
+    "shuffleOptions": true,
+    "showExplanations": "after-submit",
+    "allowRetake": true,
+    "passPercentage": 70,
+    "retainAttempts": "local-opt-in"
+  },
+  "topics": [
+    {
+      "topicId": "national-geopolitics",
+      "label": "National affairs & geopolitics"
+    },
+    {
+      "topicId": "science-technology",
+      "label": "Science & technology"
+    },
+    {
+      "topicId": "careers-education",
+      "label": "Careers & education"
+    },
+    {
+      "topicId": "sports",
+      "label": "Sports"
+    },
+    {
+      "topicId": "economy-climate",
+      "label": "Economy & climate"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q001",
+      "topicId": "national-geopolitics",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "What uniform percentage expansion did the Constitution (132nd Amendment) Bill, 2026 propose for Lok Sabha and State Legislative Assembly seats?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "25%"
+        },
+        {
+          "optionId": "b",
+          "text": "33%"
+        },
+        {
+          "optionId": "c",
+          "text": "40%"
+        },
+        {
+          "optionId": "d",
+          "text": "50%"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "The bill proposed a uniform expansion of 33% for Lok Sabha and State Legislative Assembly seats.",
+      "points": 1
+    },
+    {
+      "questionId": "q002",
+      "topicId": "national-geopolitics",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "What was the guiding theme of the India AI Impact Summit 2026 held at Bharat Mandapam, New Delhi?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "Compute, Sovereignty, Scale"
+        },
+        {
+          "optionId": "b",
+          "text": "Safe Frontier Models"
+        },
+        {
+          "optionId": "c",
+          "text": "People, Planet, Progress"
+        },
+        {
+          "optionId": "d",
+          "text": "Digital Public Goods 2.0"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "explanation": "The summit's guiding theme was “People, Planet, Progress”, alongside the philosophy Sarvajana Hitaya, Sarvajana Sukhaya.",
+      "points": 1
+    },
+    {
+      "questionId": "q003",
+      "topicId": "national-geopolitics",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "Which maritime chokepoint is a major route for roughly 20% of global petroleum liquids and LNG trade?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "Strait of Hormuz"
+        },
+        {
+          "optionId": "b",
+          "text": "Bab el-Mandeb"
+        },
+        {
+          "optionId": "c",
+          "text": "Strait of Malacca"
+        },
+        {
+          "optionId": "d",
+          "text": "Bosporus Strait"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "The Strait of Hormuz is a critical energy chokepoint through which roughly one-fifth of global petroleum liquids and LNG trade passes.",
+      "points": 1
+    },
+    {
+      "questionId": "q004",
+      "topicId": "science-technology",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Which navigation satellite was launched aboard GSLV-F18 in October 2026 to reinforce India's NavIC constellation?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "EOS-05"
+        },
+        {
+          "optionId": "b",
+          "text": "RISAT-2BR3"
+        },
+        {
+          "optionId": "c",
+          "text": "GSAT-24"
+        },
+        {
+          "optionId": "d",
+          "text": "NVS-03"
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "explanation": "NVS-03 was launched aboard GSLV-F18 to strengthen India's NavIC navigation constellation.",
+      "points": 1
+    },
+    {
+      "questionId": "q005",
+      "topicId": "science-technology",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "What breakthrough was recognized by the 2026 Nobel Prize in Physiology or Medicine awarded to Karl Deisseroth, Peter Hegemann and Georg Nagel?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "Asymmetric autocatalysis"
+        },
+        {
+          "optionId": "b",
+          "text": "Optogenetics"
+        },
+        {
+          "optionId": "c",
+          "text": "Neutrino astronomy"
+        },
+        {
+          "optionId": "d",
+          "text": "CRISPR base editing"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "The laureates were recognized for optogenetics, including light-gated algal ion channels and optical control of neural circuits.",
+      "points": 1
+    },
+    {
+      "questionId": "q006",
+      "topicId": "careers-education",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Approximately how many Global Capability Centres (GCCs) were operating in India in 2026, employing more than 1.9 million professionals?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "1,200+"
+        },
+        {
+          "optionId": "b",
+          "text": "1,650+"
+        },
+        {
+          "optionId": "c",
+          "text": "2,100+"
+        },
+        {
+          "optionId": "d",
+          "text": "3,000+"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "explanation": "India had more than 2,100 GCCs, employing a workforce exceeding 1.9 million professionals.",
+      "points": 1
+    },
+    {
+      "questionId": "q007",
+      "topicId": "careers-education",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "How many secondary schools were allocated AVGC content-creator labs in the Union Budget 2026–27?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "15,000 schools"
+        },
+        {
+          "optionId": "b",
+          "text": "5,000 schools"
+        },
+        {
+          "optionId": "c",
+          "text": "10,000 schools"
+        },
+        {
+          "optionId": "d",
+          "text": "25,000 schools"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "The budget allocation covered AVGC content-creator labs in 15,000 secondary schools, alongside 500 colleges.",
+      "points": 1
+    },
+    {
+      "questionId": "q008",
+      "topicId": "sports",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Which team did India defeat in the 2026 ICC Men's T20 World Cup final at Ahmedabad?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "Australia"
+        },
+        {
+          "optionId": "b",
+          "text": "South Africa"
+        },
+        {
+          "optionId": "c",
+          "text": "England"
+        },
+        {
+          "optionId": "d",
+          "text": "New Zealand"
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ],
+      "explanation": "India defeated New Zealand in the final.",
+      "points": 1
+    },
+    {
+      "questionId": "q009",
+      "topicId": "economy-climate",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "Which fiscal deficit target and public capital expenditure outlay were set out in India's Union Budget 2026–27?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "4.8% and ₹11.1 lakh crore"
+        },
+        {
+          "optionId": "b",
+          "text": "4.3% and ₹12.2 lakh crore"
+        },
+        {
+          "optionId": "c",
+          "text": "4.0% and ₹13.5 lakh crore"
+        },
+        {
+          "optionId": "d",
+          "text": "4.5% and ₹10.5 lakh crore"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "The budget set a fiscal deficit target of 4.3% of GDP and public capital expenditure of ₹12.2 lakh crore.",
+      "points": 1
+    },
+    {
+      "questionId": "q010",
+      "topicId": "economy-climate",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "What atmospheric CO₂ concentration was recorded as the Mauna Loa peak in May 2026?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "424.6 ppm"
+        },
+        {
+          "optionId": "b",
+          "text": "428.9 ppm"
+        },
+        {
+          "optionId": "c",
+          "text": "432.3 ppm"
+        },
+        {
+          "optionId": "d",
+          "text": "436.1 ppm"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ],
+      "explanation": "The May 2026 Mauna Loa peak was 432.3 parts per million (ppm).",
+      "points": 1
+    }
+  ],
+  "recommendations": []
+}

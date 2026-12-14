@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.0",
+  "quizId": "ai-agents-foundations",
+  "version": "1.2.0",
+  "status": "published",
+  "title": "AI Agents: Foundations",
+  "category": {
+    "id": "artificial-intelligence",
+    "label": "Artificial Intelligence"
+  },
+  "article": {
+    "articleId": "ai-agents",
+    "title": "AI Agents",
+    "url": "/learn/ai-agents/",
+    "contentVersion": "pilot"
+  },
+  "settings": {
+    "questionSelection": "all",
+    "shuffleQuestions": false,
+    "shuffleOptions": true,
+    "showExplanations": "after-submit",
+    "allowRetake": true,
+    "passPercentage": 70,
+    "retainAttempts": "local-opt-in"
+  },
+  "topics": [
+    {
+      "topicId": "agent-fundamentals",
+      "label": "Agent fundamentals"
+    },
+    {
+      "topicId": "planning-and-state",
+      "label": "Planning and state"
+    },
+    {
+      "topicId": "tool-use",
+      "label": "Tool use and integration"
+    },
+    {
+      "topicId": "human-oversight",
+      "label": "Human oversight and reliability"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q001",
+      "topicId": "agent-fundamentals",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Which description best distinguishes an AI agent from a basic question-answering chatbot?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "It always produces longer and more detailed replies"
+        },
+        {
+          "optionId": "a",
+          "text": "It can pursue a defined goal through a sequence of steps"
+        },
+        {
+          "optionId": "c",
+          "text": "It uses a larger training dataset for every response"
+        },
+        {
+          "optionId": "d",
+          "text": "It never needs a person to review its work"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "An agent is organized around pursuing a goal through steps, decisions and, where permitted, actions. A conversational interface alone does not make a system an agent.",
+      "points": 1
+    },
+    {
+      "questionId": "q002",
+      "topicId": "planning-and-state",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "A user asks an agent to prepare a trip plan with several constraints. What is the most useful role of planning?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "Replacing the need to verify any travel information"
+        },
+        {
+          "optionId": "c",
+          "text": "Making every task run at the same time"
+        },
+        {
+          "optionId": "d",
+          "text": "Turning the request into a single fixed response"
+        },
+        {
+          "optionId": "a",
+          "text": "Breaking the goal into ordered tasks and checking dependencies"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Planning decomposes a larger goal into manageable steps, considers dependencies and helps the agent decide what to do next. It does not remove the need to verify changing information.",
+      "points": 1
+    },
+    {
+      "questionId": "q003",
+      "topicId": "tool-use",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "An agent needs the latest delivery status from an order system. What should enable it to retrieve that information?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "An authorized tool or API connected to the order system"
+        },
+        {
+          "optionId": "b",
+          "text": "A longer prompt asking it to remember the latest status"
+        },
+        {
+          "optionId": "c",
+          "text": "A higher creativity setting"
+        },
+        {
+          "optionId": "d",
+          "text": "A public answer generated without checking the order"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "A permitted integration lets the agent query the system that holds the current order record. The model should not invent live operational data from its training.",
+      "points": 1
+    },
+    {
+      "questionId": "q004",
+      "topicId": "human-oversight",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Before an agent sends a payment to a new supplier, which control is most appropriate?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "Automatic execution whenever the agent is confident"
+        },
+        {
+          "optionId": "c",
+          "text": "Removing the audit record to keep the process simple"
+        },
+        {
+          "optionId": "a",
+          "text": "A human approval step with amount and recipient details visible"
+        },
+        {
+          "optionId": "d",
+          "text": "Allowing the agent to approve its own payment"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "A consequential financial action should be bounded by authorization and an appropriate human approval step, with enough information to make the decision.",
+      "points": 1
+    },
+    {
+      "questionId": "q005",
+      "topicId": "planning-and-state",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "An agent completes the first step of a multi-step task and receives a new result that changes the next step. What should it do?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "Ignore the result and continue the original plan"
+        },
+        {
+          "optionId": "a",
+          "text": "Update its working state and reassess the remaining plan"
+        },
+        {
+          "optionId": "c",
+          "text": "Restart indefinitely without preserving useful context"
+        },
+        {
+          "optionId": "d",
+          "text": "Treat the first plan as proof that the task is complete"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "An agent should use new observations to update its state and choose an appropriate next action. A plan is a guide that may need revision as conditions change.",
+      "points": 1
+    },
+    {
+      "questionId": "q006",
+      "topicId": "tool-use",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "A tool call fails because the agent lacks permission to read a customer record. What is the correct response?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "Try alternate identities until access succeeds"
+        },
+        {
+          "optionId": "c",
+          "text": "Infer the private record from unrelated customer data"
+        },
+        {
+          "optionId": "d",
+          "text": "Disable the permission check for this task"
+        },
+        {
+          "optionId": "a",
+          "text": "Stop that access attempt and request an authorized path"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Tool access must respect the permissions of the connected system. The agent should stop, explain the limitation and request an authorized route rather than bypassing controls.",
+      "points": 1
+    },
+    {
+      "questionId": "q007",
+      "topicId": "human-oversight",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "Which task is the strongest candidate for human review before completion?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "Publishing a public statement on behalf of an organization"
+        },
+        {
+          "optionId": "b",
+          "text": "Sorting a temporary list of non-sensitive notes"
+        },
+        {
+          "optionId": "c",
+          "text": "Formatting a draft table for personal use"
+        },
+        {
+          "optionId": "d",
+          "text": "Grouping public links by topic"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "A public organizational statement can create reputational, legal and operational consequences. It should be reviewed by an accountable person before publication.",
+      "points": 1
+    },
+    {
+      "questionId": "q008",
+      "topicId": "agent-fundamentals",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "What is the best way to define the boundary of an agent's task?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "Give it a broad goal and let it decide all permissions"
+        },
+        {
+          "optionId": "c",
+          "text": "Describe only the desired tone of its final response"
+        },
+        {
+          "optionId": "a",
+          "text": "Specify its goal, allowed actions, data access and stop conditions"
+        },
+        {
+          "optionId": "d",
+          "text": "Assume the model will infer organizational policy"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "A safe task boundary defines the objective, scope, permitted tools and data, approval requirements and conditions under which the agent must stop or ask for help.",
+      "points": 1
+    },
+    {
+      "questionId": "q009",
+      "topicId": "tool-use",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "An agent retrieves two conflicting figures from connected sources. What is the most responsible next step?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "Choose the larger figure because it appears more useful"
+        },
+        {
+          "optionId": "c",
+          "text": "Average the figures without checking what they measure"
+        },
+        {
+          "optionId": "d",
+          "text": "Hide the conflict and present one value as certain"
+        },
+        {
+          "optionId": "a",
+          "text": "Compare source authority, freshness and definitions before reporting"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Conflicting results require source evaluation: authority, timestamp, scope and metric definitions may explain the difference. The agent should communicate unresolved uncertainty.",
+      "points": 1
+    },
+    {
+      "questionId": "q010",
+      "topicId": "human-oversight",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "Which measure gives the clearest evidence that an agent workflow is reliable in practice?",
+      "options": [
+        {
+          "optionId": "b",
+          "text": "The number of confident-sounding responses it produces"
+        },
+        {
+          "optionId": "a",
+          "text": "A tested record of task success, errors, escalations and review outcomes"
+        },
+        {
+          "optionId": "c",
+          "text": "The length of its internal reasoning trace"
+        },
+        {
+          "optionId": "d",
+          "text": "The number of tools listed in its configuration"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Operational reliability is demonstrated through representative testing and monitored outcomes, including failures, exceptions and human interventions—not persuasive wording or feature counts.",
+      "points": 1
+    }
+  ],
+  "recommendations": [
+    {
+      "topicId": "agent-fundamentals",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Revisit the foundations of AI agents"
+    },
+    {
+      "topicId": "planning-and-state",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Review planning and task decomposition"
+    },
+    {
+      "topicId": "tool-use",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Explore tools, integrations and permissions"
+    },
+    {
+      "topicId": "human-oversight",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Revisit human oversight and responsible use"
+    }
+  ],
+  "benchmark": null
+}

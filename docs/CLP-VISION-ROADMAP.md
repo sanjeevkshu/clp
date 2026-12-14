@@ -49,7 +49,7 @@ A phase is defined by its outcome, not by the latest PR or one surface shipped. 
 | P2-M3 Content distribution | Establish repeatable cross-surface publishing connected to relevant CLP learning resources. | Planned |
 | P2-M4 Reach and engagement measurement | Define privacy-aware measures and review cadence for discovery, engagement, and onward learning. | Planned; aligns with Weeks 9–12 review |
 
-Do not call a platform official until its destination and ownership are verified. Link presence alone is not evidence of audience growth. Set numeric targets only after owner-approved baselines. Profile and launch-copy preparation is captured in [Social Launch Pack](social-launch-pack.md); account activation and actual publication remain owner actions until evidenced.
+Do not call a platform official until its destination and ownership are verified. Link presence alone is not evidence of audience growth. Set numeric targets only after owner-approved baselines. Profile and launch-copy preparation is captured in Social Launch Pack; account activation and actual publication remain owner actions until evidenced.
 
 ## Status definitions
 - Planned — agreed intent, not started.
@@ -62,18 +62,26 @@ Do not call a platform official until its destination and ownership are verified
 - Complete — acceptance and outcome evidence met; owner confirms.
 
 ## Feature-to-roadmap traceability
-Each feature record must identify week and phase/milestone (or cross-phase rationale), audience and outcome, scope/non-goals, dependencies, functional acceptance criteria, architecture/integration/data contracts, design and accessibility contracts, NFR/QE evidence, AI/agentic portability and human approval boundaries, documentation changes, and exact PR/SHA/preview/production evidence. Use [Feature Spec Template](templates/feature-spec-template.md).
+Each feature record must identify week and phase/milestone (or cross-phase rationale), audience and outcome, scope/non-goals, dependencies, acceptance criteria, architecture/integration/data contracts, design and accessibility contracts, NFR/QE evidence, AI/agentic portability and human approval boundaries, documentation changes, and exact PR/SHA/preview/production evidence. Use Feature Spec Template.
 
 ## Status updates
 Update this roadmap or its linked status record in the same feature PR whenever milestone state, acceptance evidence, scope, or dependencies change. Chat history is context, not the durable status source.
 
 ## References
-- [Knowledge Hub Index](README.md)
-- [Social profile and launch pack](social-launch-pack.md)
-- [Agentic specification](agentic/agentic-spec.md)
-- [Architecture](agentic/architecture.md)
-- [QA and release](agentic/qa-and-release.md)
-- [AI readiness](agentic/ai-readiness.md)
-- [Feature spec template](templates/feature-spec-template.md)
-- [Feature development skill](../skills/feature-development/SKILL.md)
-- [Documentation synchronization skill](../skills/documentation-sync/SKILL.md)
+- Knowledge Hub Index (README.md)
+- Social profile and launch pack (social-launch-pack.md)
+- Agentic specification (agentic/agentic-spec.md)
+- Architecture (agentic/architecture.md)
+- QA and release (agentic/qa-and-release.md)
+- AI readiness (agentic/ai-readiness.md)
+- Feature spec template (templates/feature-spec-template.md)
+- Feature development skill (../skills/feature-development/SKILL.md)
+- Documentation synchronization skill (../skills/documentation-sync/SKILL.md)
+
+## Interactive learning and benchmark currency (proposed)
+
+The proposed Video Banner and Quiz & Learner Insights capabilities are specified in [Interactive Learning Capabilities](agentic/interactive-learning-capabilities.md). They support the content-engine and applied-learning workstreams without replacing the existing editorial calendar, content formats or article publishing process.
+
+**Quarterly roadmap reminder:** review the [Industry Benchmark Register](agentic/benchmark-register.md) every quarter and whenever a referenced skills framework, industry report or methodology changes. For each active quiz benchmark, confirm source availability, publication/retrieval dates, population, geography, methodology, comparability and review-due date. Expired or unverified benchmarks must not be shown as current. Record the review outcome and any approved new snapshot through a PR; do not silently overwrite historical benchmark versions.
+
+The initial quiz release should prioritize individual learner insights and article recommendations. Industry comparison is optional and only enabled where a credible source supports a defensible comparison. Benchmark refresh is not a dependency for completing a quiz.

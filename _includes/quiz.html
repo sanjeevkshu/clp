@@ -1,0 +1,52 @@
+{% comment %}
+CLP Quiz component. Pass a generated JSON registry URL through include.data.
+Questions, answers and score remain in browser memory and are never transmitted.
+{% endcomment %}
+<section class="clp-quiz" data-clp-quiz data-quiz-src="{{ include.data | relative_url }}" {% if include.quiz_id %}data-quiz-id="{{ include.quiz_id | escape }}"{% endif %} aria-labelledby="clp-quiz-title">
+  <div class="clp-quiz__intro">
+    <p class="card-kicker">{{ include.kicker | default: "CLP CONVERSATIONS" | escape }}</p>
+    <h2 id="clp-quiz-title">{{ include.title | default: "Check your understanding" | escape }}</h2>
+    <p>{{ include.description | default: "Answer each question and review your results and learning insights at the end." | escape }}</p>
+  </div>
+  <div class="clp-quiz__status" data-quiz-status role="status" aria-live="polite">Loading learning categories…</div>
+  <div class="clp-quiz__app" data-quiz-app hidden>
+    <div class="clp-quiz__selector" data-quiz-selector>
+      <label for="clp-quiz-category">Learning category</label>
+      <select id="clp-quiz-category" data-quiz-category aria-label="Choose a learning category"></select>
+      <label for="clp-quiz-article">Knowledge check</label>
+      <select id="clp-quiz-article" data-quiz-article aria-label="Choose a knowledge check"></select>
+      <div class="clp-quiz__actions">
+        <button class="content-button" type="button" data-quiz-start>Start knowledge check</button>
+      </div>
+    </div>
+    <div class="clp-quiz__player" data-quiz-player hidden>
+      <p class="clp-quiz__category" data-quiz-category-label></p>
+      <p class="clp-quiz__progress" data-quiz-progress aria-live="polite"></p>
+      <h3 data-quiz-question></h3>
+      <fieldset data-quiz-options><legend class="sr-only">Answer options</legend></fieldset>
+      <div class="clp-quiz__actions">
+        <button class="content-button" type="button" data-quiz-submit>Submit</button>
+      </div>
+    </div>
+    <div class="clp-quiz__results" data-quiz-results hidden aria-labelledby="clp-quiz-insights-title">
+      <p class="card-kicker">YOUR LEARNING JOURNEY</p>
+      <h3 id="clp-quiz-insights-title">Your results &amp; learning insights</h3>
+      <h4>Results</h4>
+      <div class="clp-quiz__score-visual" data-quiz-score-visual role="img" aria-label="Overall quiz score">
+        <span class="clp-quiz__score-value" data-quiz-score-value></span>
+        <span class="clp-quiz__score-caption">Overall score</span>
+      </div>
+      <p class="clp-quiz__score" data-quiz-score></p>
+      <h4>Topic-wise strength comparison</h4>
+      <p class="clp-quiz__chart-note">Compare your accuracy across each learning topic. Each bar is scaled from 0% to 100%.</p>
+      <div class="clp-quiz__topic-chart" data-quiz-breakdown role="list" aria-label="Topic-wise performance comparison"></div>
+      <h4 data-quiz-recommendations-title>Recommended next steps</h4>
+      <ul data-quiz-recommendations></ul>
+      <p class="clp-quiz__benchmark" data-quiz-benchmark hidden></p>
+      <p class="clp-quiz__privacy">Your answers and score are calculated in this browser. They are not sent to CLP analytics.</p>
+      <div class="clp-quiz__actions">
+        <button class="content-button content-button-secondary" type="button" data-quiz-retry>Explore another learning check</button>
+      </div>
+    </div>
+  </div>
+</section>

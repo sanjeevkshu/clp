@@ -8,6 +8,12 @@ permalink: pretty
 exclude: [README.md, AGENTS.md, Gemfile, Gemfile.lock, docs, skills, vendor]
 plugins: []
 
+# Approved external media origins. Cloudinary direct delivery is used for native video.
+security:
+  media_hosts:
+    - "https://res.cloudinary.com"
+  cloudinary_cloud_name: "clp"
+
 # Public analytics identifiers; no credentials or secrets are stored here.
 # Collection is enabled only on production and only after visitor opt-in.
 analytics:
