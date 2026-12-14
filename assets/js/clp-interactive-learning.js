@@ -6,6 +6,7 @@
     document.querySelectorAll("[data-video-toggle]").forEach((button) => {
       const video = button.closest(".clp-video-banner")?.querySelector("video");
       if (!video) { button.hidden = true; return; }
+      video.addEventListener("error", () => { video.hidden = true; video.removeAttribute("autoplay"); button.hidden = true; });
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       if (reduceMotion.matches) { video.pause(); button.hidden = true; return; }
       button.addEventListener("click", () => {
@@ -41,41 +42,43 @@
         state.data = data;
         app.hidden = false;
         status.hidden = true;
-        selector.hidden = false;
-        data.categories.forEach((item) => {
-          const option = document.createElement("option");
-          option.value = item.categoryId;
-          option.textContent = item.label;
-          category.append(option);
-        });
-        const renderArticles = () => {
-          article.replaceChildren();
-          const selected = data.categories.find((item) => item.categoryId === category.value);
-          (selected?.articleIds || []).forEach((id) => {
-            const quiz = data.quizzes.find((item) => item.articleId === id && item.status === "published");
-            if (!quiz) return;
-            const option = document.createElement("option");
-            option.value = quiz.quizId;
-            option.textContent = quiz.articleTitle;
-            option.dataset.url = quiz.articleUrl;
-            article.append(option);
-          });
-          button("[data-quiz-start]").disabled = article.options.length === 0;
-        };
-        category.addEventListener("change", renderArticles);
-        renderArticles();
-        button("[data-quiz-start]").addEventListener("click", async () => {
-          const record = data.quizzes.find((item) => item.quizId === article.value);
-          if (!record) return;
+        const loadQuiz = async (record) => {
+          if (!record || record.status !== "published") throw new Error("This quiz is not published.");
           const quizUrl = new URL(record.quizFile, root.dataset.quizSrc);
           const res = await fetch(quizUrl, { credentials: "same-origin" });
-          if (!res.ok) { text(status, "This quiz is temporarily unavailable."); status.hidden = false; return; }
+          if (!res.ok) throw new Error("This quiz is temporarily unavailable.");
           const quiz = await res.json();
-          if (quiz.status !== "published" || !Array.isArray(quiz.questions) || !quiz.questions.length) { text(status, "This quiz is not ready to take."); status.hidden = false; return; }
+          if (quiz.status !== "published" || !Array.isArray(quiz.questions) || !quiz.questions.length) throw new Error("This quiz is not ready to take.");
+          if (quiz.quizId !== record.quizId || quiz.article?.articleId !== record.articleId || quiz.category?.id !== record.categoryId) throw new Error("Quiz mapping does not match the published registry.");
           state.quiz = quiz; state.index = 0; state.answers = [];
           selector.hidden = true; player.hidden = false; results.hidden = true;
           renderQuestion();
-        });
+        };
+        if (root.dataset.quizId) {
+          selector.hidden = true;
+          const record = data.quizzes.find((item) => item.quizId === root.dataset.quizId);
+          await loadQuiz(record);
+        } else {
+          selector.hidden = false;
+          data.categories.forEach((item) => {
+            const option = document.createElement("option"); option.value = item.categoryId; option.textContent = item.label; category.append(option);
+          });
+          const renderArticles = () => {
+            article.replaceChildren();
+            const selected = data.categories.find((item) => item.categoryId === category.value);
+            (selected?.articleIds || []).forEach((id) => {
+              const quiz = data.quizzes.find((item) => item.articleId === id && item.status === "published");
+              if (!quiz) return;
+              const option = document.createElement("option"); option.value = quiz.quizId; option.textContent = quiz.articleTitle; option.dataset.url = quiz.articleUrl; article.append(option);
+            });
+            button("[data-quiz-start]").disabled = article.options.length === 0;
+          };
+          category.addEventListener("change", renderArticles); renderArticles();
+          button("[data-quiz-start]").addEventListener("click", async () => {
+            const record = data.quizzes.find((item) => item.quizId === article.value);
+            try { await loadQuiz(record); } catch (error) { text(status, error.message); status.hidden = false; }
+          });
+        }
         function renderQuestion() {
           const q = state.quiz.questions[state.index];
           text(button("[data-quiz-progress]"), "Question " + (state.index + 1) + " of " + state.quiz.questions.length);
