@@ -6,7 +6,7 @@ Questions, answers and score remain in browser memory and are never transmitted.
   <div class="clp-quiz__intro">
     <p class="card-kicker">{{ include.kicker | default: "CLP CONVERSATIONS" | escape }}</p>
     <h2 id="clp-quiz-title">{{ include.title | default: "Check your understanding" | escape }}</h2>
-    <p>{{ include.description | default: "Explore the questions, check your understanding and discover useful next steps." | escape }}</p>
+    <p>{{ include.description | default: "Answer each question and review your results and learning insights at the end." | escape }}</p>
   </div>
   <div class="clp-quiz__status" data-quiz-status role="status" aria-live="polite">Loading learning categories…</div>
   <div class="clp-quiz__app" data-quiz-app hidden>
@@ -25,15 +25,19 @@ Questions, answers and score remain in browser memory and are never transmitted.
       <h3 data-quiz-question></h3>
       <fieldset data-quiz-options><legend class="sr-only">Answer options</legend></fieldset>
       <div class="clp-quiz__actions">
-        <button class="content-button" type="button" data-quiz-submit>Check answer</button>
+        <button class="content-button" type="button" data-quiz-submit>Submit</button>
       </div>
     </div>
     <div class="clp-quiz__results" data-quiz-results hidden aria-labelledby="clp-quiz-insights-title">
       <p class="card-kicker">YOUR LEARNING JOURNEY</p>
       <h3 id="clp-quiz-insights-title">Your results &amp; learning insights</h3>
       <h4>Results</h4>
+      <div class="clp-quiz__score-visual" data-quiz-score-visual role="img" aria-label="Overall quiz score">
+        <span class="clp-quiz__score-value" data-quiz-score-value></span>
+        <span class="clp-quiz__score-caption">Overall score</span>
+      </div>
       <p class="clp-quiz__score" data-quiz-score></p>
-      <h4>Learning insights — topic-wise understanding</h4>
+      <h4>Learning insights — topic-wise performance</h4>
       <div data-quiz-breakdown></div>
       <h4>Recommended next steps</h4>
       <ul data-quiz-recommendations></ul>
