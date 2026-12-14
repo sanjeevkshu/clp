@@ -5,7 +5,27 @@ permalink: /learn/conversations/ai-agents-foundations/
 image: /assets/images/clp-ai-agents-quiz-banner.svg
 image_alt: "A learner exploring an AI workflow with a human review checkpoint"
 category: "CLP Conversations"
+video_banner:
+  enabled: true
+  media:
+    mode: native
+    poster: /assets/images/clp-ai-agents-quiz-banner.svg
+    posterAlt: A learner exploring an AI workflow with a human review checkpoint
+    sources: []
+  playback:
+    autoplay: true
+    muted: true
+    loop: true
+    playsInline: true
+    controls: false
+    preload: metadata
+  accessibility:
+    label: AI Agents knowledge check introduction
+    decorative: true
+    respectReducedMotion: true
+    pauseControl: true
 ---
+{% include video-banner.html config=page.video_banner %}
 <article class="prose learning-article">
   <p class="card-kicker">CLP CONVERSATIONS · ARTIFICIAL INTELLIGENCE</p>
   <h1>AI Agents: Chatbot Se Aage Kya?</h1>
