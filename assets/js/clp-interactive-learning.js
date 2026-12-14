@@ -166,20 +166,17 @@
           fieldset.append(label);
         });
         el("[data-quiz-submit]").hidden = false;
-        el("[data-quiz-next]").hidden = true;
-        el("[data-quiz-explanation]").hidden = true;
-        setText(el("[data-quiz-explanation]"), "");
       }
 
       el("[data-quiz-submit]").addEventListener("click", () => {
         const question = state.quiz.questions[state.index];
         const selected = Array.from(root.querySelectorAll('input[name="clp-answer"]:checked')).map((input) => input.value);
-        const explanation = el("[data-quiz-explanation]");
         if (!selected.length) {
-          setText(explanation, "Select an answer to continue.");
-          explanation.hidden = false;
+          setText(status, "Select an answer before submitting.");
+          status.hidden = false;
           return;
         }
+        status.hidden = true;
         const correct = [...selected].sort().join("|") === [...question.correctOptionIds].sort().join("|");
         state.answers[state.index] = {
           correct,
@@ -187,17 +184,8 @@
           points: correct ? (question.points || 1) : 0,
           max: question.points || 1
         };
-        root.querySelectorAll('input[name="clp-answer"]').forEach((input) => { input.disabled = true; });
-        setText(explanation, (correct ? "Correct. " : "Not quite. ") + question.explanation);
-        explanation.hidden = false;
-        el("[data-quiz-submit]").hidden = true;
-        const next = el("[data-quiz-next]");
-        next.hidden = false;
-        next.textContent = state.index === 9 ? "View learning insights" : "Next question";
-      });
 
-      el("[data-quiz-next]").addEventListener("click", () => {
-        if (state.index < 9) {
+        if (state.index < state.quiz.questions.length - 1) {
           state.index += 1;
           renderQuestion();
         } else {
