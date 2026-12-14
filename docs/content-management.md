@@ -36,7 +36,7 @@ Public comments are intentionally on hold. The article template does not display
 - Make the repository public or verify your plan supports Pages for a private repository.
 - Check keyboard navigation, mobile layout, links, contrast and page metadata.
 - Configure real email/contact and newsletter handling before collecting subscriber data.
-- The CLP Vriksha launch video supplied on 2026-10-19 is documented at `/media/featured-video/`; the permanent launch story is at `/launch/`. Verify video facts and preview rendering before production approval.
+- The CLP Vriksha launch video supplied on 2026-10-19 is documented at /media/featured-video/; the permanent launch story is at /launch/. Verify video facts and preview rendering before production approval.
 - Do not add a YouTube channel link until the canonical channel URL is supplied or verified.
 
 ## Design and authoring standards
@@ -45,15 +45,27 @@ Apply the CLP design and authoring principles (design-and-authoring-principles.m
 
 ## FAQ and Common Questions
 
-All question-and-answer sections must use the shared accordion, no matter which page they appear on. Put the page-specific questions and answers in YAML front matter under faq_items, then render them with the reusable include:
+All question-and-answer sections must use the shared accordion, no matter which page they appear on. Put page-specific questions and answers in YAML front matter under faq_items, then render them with the reusable include:
 
-{% raw %}{% include faq-accordion.html id="unique-page-faq" title="Common questions" items=page.faq_items %}{% endraw %}
+    {% raw %}{% include faq-accordion.html id="unique-page-faq" title="Common questions" items=page.faq_items %}{% endraw %}
 
 Use a unique id for each FAQ section. Optional kicker text can be passed when a section needs a short label. The include supplies consistent semantic markup and styling; do not duplicate FAQ HTML or add page-specific accordion CSS.
 
-
 ## Architecture and AI coworker continuity
 
-- Keep architecture, security, UX, editorial and release decisions in [the decision log](architecture/decision-log.md).
-- AI coworkers and coding agents must read the [AI Coworker & Agentic Readiness Handbook](AI-COWORKER-HANDBOOK.md) before making changes.
+- Keep architecture, security, UX, editorial and release decisions in the decision log.
+- AI coworkers and coding agents must read the AI Coworker & Agentic Readiness Handbook before making changes.
 - These documents are model-agnostic project memory. Update them when a decision, implementation contract, workflow, security posture or operating process changes. The decision log records approved constraints; the handbook describes how agents must work within them.
+
+## Interactive learning content (proposed)
+
+The proposed CLP Video Banner and Quiz & Learner Insights capabilities are specified in [Interactive Learning Capabilities](agentic/interactive-learning-capabilities.md). They extend, rather than replace, the existing content model.
+
+- Articles remain canonical Markdown pages; quiz JSON references stable article IDs and canonical URLs.
+- Quiz category selection must resolve only to published articles and approved quiz records.
+- Quiz question sets, explanations, category mappings and benchmark snapshots require editorial review and versioning.
+- Individual learner results are computed locally by default. Retention is opt-in and user-controllable.
+- External benchmark context is optional, versioned and provenance-backed. Expired or unverified benchmarks are not shown as current.
+- Video media must be externally hosted on an approved provider/CDN, have rights clearance and a poster fallback; authoring must not accept arbitrary embed HTML.
+- All Common Questions continue to use the shared accordion. CTAs, theme behavior, responsive design, metadata and accessibility follow established CLP patterns.
+- Draft articles, quiz records and media configuration remain unpublished until the normal PR review and merge process.
