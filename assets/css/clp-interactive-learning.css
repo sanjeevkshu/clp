@@ -103,20 +103,20 @@ html[data-theme="dark"] .clp-quiz select{background-color:var(--surface,#10243e)
 
 
 /* Conversations stream card: consistent internal rhythm and equal-sized CTAs. */
-.learn-resource-grid .learn-resource-card:has(.conversation-card__actions){
+.learn-resource-grid .conversation-quiz-card{
   display:grid;
   grid-template-rows:auto 1fr;
   min-width:0;
   overflow:hidden;
 }
-.learn-resource-card:has(.conversation-card__actions) .learn-resource-art{
+.conversation-quiz-card .learn-resource-art{
   display:block;
   width:100%;
   height:clamp(190px,24vw,280px);
   margin:0;
   object-fit:cover;
 }
-.learn-resource-card:has(.conversation-card__actions) .learn-resource-copy{
+.conversation-quiz-card .learn-resource-copy{
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -124,8 +124,8 @@ html[data-theme="dark"] .clp-quiz select{background-color:var(--surface,#10243e)
   min-width:0;
   padding:clamp(20px,3vw,30px);
 }
-.learn-resource-card:has(.conversation-card__actions) .learn-resource-copy > *{margin-top:0;margin-bottom:0}
-.learn-resource-card:has(.conversation-card__actions) .conversation-card__meta{margin-top:auto;color:var(--muted,#63768d);font-size:.9rem}
+.conversation-quiz-card .learn-resource-copy > *{margin-top:0;margin-bottom:0}
+.conversation-quiz-card .conversation-card__meta{margin-top:auto;color:var(--muted,#63768d);font-size:.9rem}
 .conversation-card__actions{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -145,7 +145,7 @@ html[data-theme="dark"] .clp-quiz select{background-color:var(--surface,#10243e)
   line-height:1.25;
 }
 @media(max-width:640px){
-  .learn-resource-card:has(.conversation-card__actions) .learn-resource-copy{padding:20px}
+  .conversation-quiz-card .learn-resource-copy{padding:20px}
   .conversation-card__actions{grid-template-columns:1fr;gap:10px}
   .conversation-card__actions .content-button{min-height:48px}
 }
