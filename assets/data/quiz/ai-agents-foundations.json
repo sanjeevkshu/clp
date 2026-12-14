@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "quizId": "ai-agents-foundations",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "published",
   "title": "AI Agents: Foundations",
   "category": {
@@ -17,7 +17,7 @@
   "settings": {
     "questionSelection": "all",
     "shuffleQuestions": false,
-    "shuffleOptions": false,
+    "shuffleOptions": true,
     "showExplanations": "after-submit",
     "allowRetake": true,
     "passPercentage": 70,
