@@ -221,3 +221,34 @@ html[data-theme="dark"] .clp-quiz__topic-result{background:var(--surface,#10243e
 html[data-theme="dark"] .clp-quiz__pie-panel{background:var(--surface,#10243e)}
 html[data-theme="dark"] .clp-quiz__pie-total{background:var(--surface,#10243e);color:var(--text,#f4f8fc)}
 @media(max-width:520px){.clp-quiz__pie-panel{grid-template-columns:1fr;gap:16px}.clp-quiz__pie{width:160px}.clp-quiz__pie-legend{max-width:260px;width:100%;margin:auto}}
+
+
+/* Explicit chart layout: topic comparison bars and correct/incorrect percentage split. */
+.clp-quiz__chart-note{margin:-8px 0 4px;color:var(--muted,#63768d);font-size:.9rem;line-height:1.5}
+.clp-quiz__results .clp-quiz__topic-chart{display:grid!important;gap:12px;width:100%;min-width:0}
+.clp-quiz__results .clp-quiz__topic-result{
+  display:grid!important;
+  grid-template-columns:minmax(125px,1fr) minmax(100px,2fr) auto;
+  align-items:center;gap:12px;width:100%;min-width:0;
+  padding:12px 14px;border:1px solid var(--line,#d9e5ef);border-radius:12px;
+  background:var(--surface,#fff)
+}
+.clp-quiz__topic-label{min-width:0;font-size:.92rem;font-weight:750;line-height:1.35}
+.clp-quiz__topic-track{
+  display:block!important;position:relative;width:100%;height:14px;min-width:0;
+  overflow:hidden;border-radius:999px;background:var(--line,#d9e5ef);
+  box-shadow:inset 0 0 0 1px #0000000d
+}
+.clp-quiz__topic-fill{
+  display:block!important;height:100%;min-width:0;max-width:100%;
+  border-radius:inherit;background:linear-gradient(90deg,var(--aqua-deep,#087eb5),var(--aqua,#20c5df));
+  transition:width .35s ease
+}
+.clp-quiz__topic-result strong{display:block;min-width:82px;text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clp-quiz__pie-legend strong{display:flex;gap:6px;align-items:center;white-space:nowrap}
+@media(max-width:640px){
+ .clp-quiz__results .clp-quiz__topic-result{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .clp-quiz__topic-track{grid-column:1/-1;grid-row:2;height:12px}
+ .clp-quiz__topic-result strong{grid-column:2;grid-row:1;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.clp-quiz__topic-fill{transition:none}}
