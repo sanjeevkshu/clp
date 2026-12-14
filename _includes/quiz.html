@@ -37,6 +37,16 @@ Questions, answers and score remain in browser memory and are never transmitted.
         <span class="clp-quiz__score-caption">Overall score</span>
       </div>
       <p class="clp-quiz__score" data-quiz-score></p>
+      <h4>Answer distribution</h4>
+      <div class="clp-quiz__pie-panel">
+        <div class="clp-quiz__pie" data-quiz-pie role="img" aria-label="Answer distribution chart">
+          <span class="clp-quiz__pie-total" data-quiz-pie-total>0/10<small>answers</small></span>
+        </div>
+        <ul class="clp-quiz__pie-legend" aria-label="Answer distribution legend">
+          <li><span class="clp-quiz__pie-swatch clp-quiz__pie-swatch--correct" aria-hidden="true"></span>Correct <strong data-quiz-correct-count>0</strong></li>
+          <li><span class="clp-quiz__pie-swatch clp-quiz__pie-swatch--incorrect" aria-hidden="true"></span>Incorrect <strong data-quiz-incorrect-count>0</strong></li>
+        </ul>
+      </div>
       <h4>Learning insights — topic-wise performance</h4>
       <div data-quiz-breakdown></div>
       <h4>Recommended next steps</h4>
