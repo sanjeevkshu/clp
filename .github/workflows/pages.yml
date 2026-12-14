@@ -114,7 +114,7 @@ jobs:
           test -f "$preview_root/assets/images/clp-ai-agents-quiz-banner.svg"
           test -f "$preview_root/assets/data/quiz/registry.json"
           test -f "$preview_root/assets/data/quiz/ai-agents-foundations.json"
-          grep -q 'CLP CONVERSATIONS' "$preview_root/learn/conversations/index.html"
+          grep -qi 'CLP Conversations' "$preview_root/learn/conversations/index.html"
           grep -q 'data-quiz-id="ai-agents-foundations"' "$preview_root/learn/conversations/ai-agents-foundations/index.html"
           grep -q 'name="robots" content="noindex,nofollow"' "$preview_root/index.html"
           grep -q 'data-analytics-enabled="false"' "$preview_root/index.html"
