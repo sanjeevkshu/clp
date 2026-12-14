@@ -40,9 +40,11 @@ for html_file in html_files:
         except json.JSONDecodeError as exc: fail(f"{rel}: invalid JSON-LD ({exc})")
     robots = " ".join(parser.meta.get("robots", [])).lower()
     is_dashboard = rel == "dashboard/index.html"
-    if is_dashboard:
-        if "noindex" not in robots: fail(f"{rel}: dashboard must be noindex")
-        if "index" in robots.replace("noindex", ""): fail(f"{rel}: dashboard must not contain an index directive")
+    is_interactive_preview = rel == "interactive-learning-preview/index.html"
+    if is_dashboard or is_interactive_preview:
+        page_label = "dashboard" if is_dashboard else "interactive learning preview"
+        if "noindex" not in robots: fail(f"{rel}: {page_label} must be noindex")
+        if "index" in robots.replace("noindex", ""): fail(f"{rel}: {page_label} must not contain an index directive")
     elif MODE == "preview":
         if "noindex" not in robots: fail(f"{rel}: preview build must include robots noindex")
     elif MODE == "production":
@@ -67,6 +69,7 @@ if sitemap_file.exists():
     for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/"):
         if (route.rstrip("/") or "/") not in paths: fail(f"Sitemap missing required route: {route}")
     if any("/previews/" in url for url in urls): fail("Sitemap must not include pull-request preview URLs")
+    if any(urlparse(url).path.rstrip("/") == "/interactive-learning-preview" for url in urls): fail("Sitemap must not include the noindex interactive learning preview")
     if any(urlparse(url).path.rstrip("/") == "/perspective" for url in urls): fail("Sitemap must not include the unpublished legacy /perspective/ route")
     if any(urlparse(url).path.rstrip("/").rstrip("/") == "/dashboard" for url in urls): fail("Sitemap must not include /dashboard/")
     if any(urlparse(url).path.endswith((".txt", ".xml")) for url in urls): fail("Sitemap must not list robots.txt or sitemap.xml")
