@@ -67,7 +67,8 @@
         button("[data-quiz-start]").addEventListener("click", async () => {
           const record = data.quizzes.find((item) => item.quizId === article.value);
           if (!record) return;
-          const quizUrl = new URL(record.quizFile, root.dataset.quizSrc);\n          const res = await fetch(quizUrl, { credentials: "same-origin" });
+          const quizUrl = new URL(record.quizFile, root.dataset.quizSrc);
+          const res = await fetch(quizUrl, { credentials: "same-origin" });
           if (!res.ok) { text(status, "This quiz is temporarily unavailable."); status.hidden = false; return; }
           const quiz = await res.json();
           if (quiz.status !== "published" || !Array.isArray(quiz.questions) || !quiz.questions.length) { text(status, "This quiz is not ready to take."); status.hidden = false; return; }
