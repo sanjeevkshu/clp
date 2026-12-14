@@ -79,12 +79,12 @@
         const records = data.quizzes.filter((item) =>
           item.status === "published" &&
           item.categoryId === selectedCategory?.categoryId &&
-          (selectedCategory?.articleIds || []).includes(item.articleId)
+          (!item.articleId || (selectedCategory?.articleIds || []).includes(item.articleId))
         );
         records.forEach((record) => {
           const option = document.createElement("option");
           option.value = record.quizId;
-          option.textContent = record.articleTitle;
+          option.textContent = record.articleTitle || record.quizId;
           article.append(option);
         });
         if (requestedQuizId && records.some((item) => item.quizId === requestedQuizId)) {
@@ -113,7 +113,7 @@
       });
 
       async function loadQuiz(record) {
-        if (!record || record.status !== "published") throw new Error("Select a published learning article.");
+        if (!record || record.status !== "published") throw new Error("Select a published knowledge check.");
         const registryUrl = new URL(root.dataset.quizSrc, window.location.href);
         const quizUrl = new URL(record.quizFile, registryUrl);
         const response = await fetch(quizUrl, { credentials: "same-origin", cache: "no-store" });
@@ -133,10 +133,24 @@
           q.topicId
         );
         if (!validQuestions) throw new Error("One or more questions are incomplete. The quiz has not been started.");
-        if (quiz.quizId !== record.quizId || quiz.article?.articleId !== record.articleId || quiz.category?.id !== record.categoryId) {
+        if (quiz.quizId !== record.quizId || (record.articleId && quiz.article?.articleId !== record.articleId) || quiz.category?.id !== record.categoryId) {
           throw new Error("Quiz-to-article mapping does not match the published registry.");
         }
-        state.quiz = quiz;
+        const shuffle = (items) => {
+          const copy = items.slice();
+          for (let i = copy.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        };
+        state.quiz = {
+          ...quiz,
+          questions: quiz.questions.map((question) => ({
+            ...question,
+            options: quiz.settings?.shuffleOptions ? shuffle(question.options) : question.options.slice()
+          }))
+        };
         state.record = record;
         state.index = 0;
         state.answers = [];
