@@ -344,3 +344,22 @@ html[data-theme="dark"] .clp-quiz__results .clp-quiz__score-visual::before,
 html[data-theme="dark"] .clp-quiz__results .clp-quiz__pie-total {
   background:#10243e!important;
 }
+
+
+/* Results are a section within the quiz panel, not a second nested card. */
+.clp-quiz__results{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--text,#10243e);
+}
+html[data-theme="dark"] .clp-quiz__results{
+  background:transparent!important;
+  color:#f4f8fc!important;
+}
+.clp-quiz__results > .card-kicker{margin-top:0}
+.clp-quiz__results > h3{margin:0 0 18px}
+.clp-quiz__results > h4{margin:22px 0 10px}
+.clp-quiz__results > .clp-quiz__score{margin:12px 0}
