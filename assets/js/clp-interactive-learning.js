@@ -255,10 +255,14 @@
         });
 
         const recommendations = el("[data-quiz-recommendations]");
+        const recommendationsTitle = el("[data-quiz-recommendations-title]");
         recommendations.replaceChildren();
         const focusTopics = new Set(Object.entries(groups).filter(([, value]) => value.right < value.total).map(([id]) => id));
         const nextSteps = (state.quiz.recommendations || []).filter((item) => focusTopics.has(item.topicId));
-        (nextSteps.length ? nextSteps : state.quiz.recommendations || []).forEach((item) => {
+        const visibleSteps = nextSteps.length ? nextSteps : state.quiz.recommendations || [];
+        recommendations.hidden = visibleSteps.length === 0;
+        if (recommendationsTitle) recommendationsTitle.hidden = visibleSteps.length === 0;
+        visibleSteps.forEach((item) => {
           const row = document.createElement("li");
           const link = document.createElement("a");
           link.href = item.url;
