@@ -73,6 +73,23 @@ if sitemap_file.exists():
     if any(urlparse(url).path.rstrip("/") == "/perspective" for url in urls): fail("Sitemap must not include the unpublished legacy /perspective/ route")
     if any(urlparse(url).path.rstrip("/").rstrip("/") == "/dashboard" for url in urls): fail("Sitemap must not include /dashboard/")
     if any(urlparse(url).path.endswith((".txt", ".xml")) for url in urls): fail("Sitemap must not list robots.txt or sitemap.xml")
+# Conversations release routes must ship their page-specific artwork and social metadata.
+conversations_page = ROOT / "learn" / "conversations" / "index.html"
+agents_page = ROOT / "learn" / "conversations" / "ai-agents-foundations" / "index.html"
+for page_path, asset_path in (
+    (conversations_page, "assets/images/clp-conversation-hero.png"),
+    (agents_page, "assets/images/clp-ai-agents-quiz-hero.png"),
+):
+    if not page_path.exists():
+        fail(f"Missing required Conversations route: {page_path.relative_to(ROOT)}")
+        continue
+    if not (ROOT / asset_path).is_file() or (ROOT / asset_path).stat().st_size == 0:
+        fail(f"Missing or empty page artwork: {asset_path}")
+    page_text = page_path.read_text(encoding="utf-8")
+    if asset_path not in page_text:
+        fail(f"{page_path.relative_to(ROOT)}: rendered page does not reference {asset_path}")
+    if asset_path not in page_text and "og:image" in page_text:
+        fail(f"{page_path.relative_to(ROOT)}: page-specific social image is not reflected in rendered metadata")
 if ERRORS:
     print("CLP SEO validation FAILED:")
     for error in ERRORS: print(f" - {error}")
