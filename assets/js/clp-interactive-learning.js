@@ -158,6 +158,7 @@
         button("[data-quiz-retry]").addEventListener("click", () => { state.index = 0; state.answers = []; results.hidden = true; selector.hidden = false; });
       } catch (error) {
         text(status, "Quiz unavailable: " + error.message);
+        status.hidden = false;
       }
     });
   });
