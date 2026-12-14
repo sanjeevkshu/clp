@@ -16,6 +16,8 @@ video_banner:
     playsInline: true
     controls: false
     preload: metadata
+  presentation:
+    overlay: conversations
   accessibility:
     label: CLP Conversations introduction
     decorative: true
