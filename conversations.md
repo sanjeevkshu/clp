@@ -48,7 +48,7 @@ faq_items:
     </div>
   </div>
   <div class="learn-resource-grid">
-    <article class="learn-resource-card">
+    <article class="learn-resource-card conversation-quiz-card">
       <img class="learn-resource-art" src="{{ '/assets/images/clp-ai-agents-quiz-hero.png' | relative_url }}" alt="Young learner exploring an AI workflow with a mentor in a modern learning space" loading="lazy">
       <div class="learn-resource-copy">
         <p class="card-kicker">ARTIFICIAL INTELLIGENCE · FIRST PILOT</p>
