@@ -1,6 +1,6 @@
 ---
 title: "2026 General Knowledge & Strategic Outlook — Knowledge Check"
-description: "A ten-question CLP knowledge check based on the 2026 General Knowledge & Strategic Outlook Playbook, spanning national and global affairs, science, careers, education, sports and the economy."
+description: "A ten-question CLP knowledge check spanning national and global affairs, science, careers, education, sports and the economy."
 permalink: /learn/conversations/2026-general-knowledge-outlook/
 image: /assets/images/clp-2026-knowledge-check-hero.png
 image_alt: "Illustrated panorama of India and global developments across technology, education, sport, infrastructure and the economy"
@@ -35,7 +35,7 @@ video_banner:
 <article class="prose learning-article">
   <p class="card-kicker">YOUR LEARNING CHECKPOINT</p>
   <h2>How well do you recall the 2026 outlook?</h2>
-  <p class="article-lede">This standalone knowledge check draws on the CLP Vriksha 2026 General Knowledge &amp; Strategic Outlook Playbook. It covers national affairs and geopolitics, science and technology, careers and education, sports, economy and climate indicators, and the playbook's five-year transformation horizon.</p>
+  <p class="article-lede">Explore ten questions across national affairs and geopolitics, science and technology, careers and education, sports, economy and climate indicators, and the forces shaping the years ahead.</p>
   <p>There is no separate reference article for this quiz. Read each question carefully, select one answer and submit to continue. Your overall score and topic-wise comparison appear after the final question.</p>
   <p>This is a formative self-assessment, not a certificate or formal qualification. Your answers and score are processed in this browser and are not sent as answer-level analytics.</p>
   <div class="article-cta-group">
