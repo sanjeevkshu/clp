@@ -1,11 +1,14 @@
 {% comment %}
 CLP Video Banner
 Usage: {% include video-banner.html config=page.video_banner %}
-Only render media URLs approved in site.security.media_hosts. Native video and provider embeds are separate modes.
+Only render media URLs approved in site.security.media_hosts. Cloudinary is currently the approved external native-video origin.
 {% endcomment %}
 {% assign config = include.config %}
 {% if config and config.enabled != false %}
 <section class="clp-video-banner{% if config.presentation.overlay %} clp-video-banner--{{ config.presentation.overlay | slugify }}{% endif %}" aria-label="{{ config.accessibility.label | default: config.content.eyebrow | default: 'Featured video' | escape }}">
+  {% if config.media.poster %}
+  <div class="clp-video-banner__poster" role="img" aria-label="{{ config.media.posterAlt | default: config.content.headline | default: 'Featured video' | escape }}" style="background-image:url('{{ config.media.poster | relative_url }}')"></div>
+  {% endif %}
   {% if config.media.mode == "native" and config.media.sources %}
   <video class="clp-video-banner__media" {% if config.playback.autoplay and config.playback.muted and config.accessibility.respectReducedMotion != false %}autoplay{% endif %} {% if config.playback.muted %}muted{% endif %} {% if config.playback.loop %}loop{% endif %} {% if config.playback.playsInline %}playsinline{% endif %} {% if config.playback.controls %}controls{% endif %} preload="{{ config.playback.preload | default: 'metadata' }}" poster="{{ config.media.poster | relative_url }}" aria-hidden="{% if config.accessibility.decorative %}true{% else %}false{% endif %}">
     {% for source in config.media.sources %}
@@ -20,8 +23,6 @@ Only render media URLs approved in site.security.media_hosts. Native video and p
     {% endfor %}
     {% if config.media.captions %}<track kind="captions" src="{{ config.media.captions | relative_url }}" srclang="{{ config.media.captionLanguage | default: 'en' | escape }}" label="{{ config.media.captionLabel | default: 'English' | escape }}">{% endif %}
   </video>
-  {% else %}
-  <div class="clp-video-banner__poster" role="img" aria-label="{{ config.media.posterAlt | default: config.content.headline | default: 'Featured video' | escape }}" {% if config.media.poster %}style="background-image:url('{{ config.media.poster | relative_url }}')"{% endif %}></div>
   {% endif %}
   <div class="clp-video-banner__shade" aria-hidden="true"></div>
   {% if config.accessibility.pauseControl and config.playback.autoplay %}
