@@ -2,6 +2,25 @@
 title: "CLP Conversations"
 description: "Explore ideas through guided questions, practical knowledge checks and conversations that turn learning into action."
 permalink: /learn/conversations/
+video_banner:
+  enabled: true
+  media:
+    mode: native
+    poster: /assets/images/clp-conversations-banner.svg
+    posterAlt: A young learner and mentor exchanging ideas in a welcoming learning space
+    sources: []
+  playback:
+    autoplay: true
+    muted: true
+    loop: true
+    playsInline: true
+    controls: false
+    preload: metadata
+  accessibility:
+    label: CLP Conversations introduction
+    decorative: true
+    respectReducedMotion: true
+    pauseControl: true
 faq_items:
   - question: "What is CLP Conversations?"
     answer: >-
@@ -13,14 +32,7 @@ faq_items:
     answer: >-
       No. The pilot provides formative feedback for learning. It is not a credential, psychometric assessment or formal qualification.
 ---
-<section class="clp-conversations-hero" style="--conversation-hero:url('{{ '/assets/images/clp-conversations-banner.svg' | relative_url }}')">
-  <div class="clp-conversations-hero__inner">
-    <p class="card-kicker">CLP CONVERSATIONS · LEARN. APPLY. EVOLVE.</p>
-    <h1>Good questions make learning come alive.</h1>
-    <p>Explore a topic, challenge what you think you know, and connect ideas to the choices you make every day.</p>
-    <a class="btn btn-primary" href="#conversation-quizzes">Explore the knowledge checks</a>
-  </div>
-</section>
+{% include video-banner.html config=page.video_banner %}
 <section class="section" id="conversation-quizzes" aria-labelledby="conversation-quizzes-title">
   <div class="section-heading"><div><p class="eyebrow">START A CONVERSATION</p><h2 id="conversation-quizzes-title">Explore. Reflect. Learn.</h2><p class="section-subtitle">Each card connects a CLP learning article with a short, formative knowledge check.</p></div></div>
   <div class="conversation-card-grid">
