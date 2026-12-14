@@ -50,12 +50,12 @@
       "prompt": "Which description best distinguishes an AI agent from a basic question-answering chatbot?",
       "options": [
         {
-          "optionId": "a",
-          "text": "It can pursue a defined goal through a sequence of steps"
-        },
-        {
           "optionId": "b",
           "text": "It always produces longer and more detailed replies"
+        },
+        {
+          "optionId": "a",
+          "text": "It can pursue a defined goal through a sequence of steps"
         },
         {
           "optionId": "c",
@@ -80,10 +80,6 @@
       "prompt": "A user asks an agent to prepare a trip plan with several constraints. What is the most useful role of planning?",
       "options": [
         {
-          "optionId": "a",
-          "text": "Breaking the goal into ordered tasks and checking dependencies"
-        },
-        {
           "optionId": "b",
           "text": "Replacing the need to verify any travel information"
         },
@@ -94,6 +90,10 @@
         {
           "optionId": "d",
           "text": "Turning the request into a single fixed response"
+        },
+        {
+          "optionId": "a",
+          "text": "Breaking the goal into ordered tasks and checking dependencies"
         }
       ],
       "correctOptionIds": [
@@ -140,16 +140,16 @@
       "prompt": "Before an agent sends a payment to a new supplier, which control is most appropriate?",
       "options": [
         {
-          "optionId": "a",
-          "text": "A human approval step with amount and recipient details visible"
-        },
-        {
           "optionId": "b",
           "text": "Automatic execution whenever the agent is confident"
         },
         {
           "optionId": "c",
           "text": "Removing the audit record to keep the process simple"
+        },
+        {
+          "optionId": "a",
+          "text": "A human approval step with amount and recipient details visible"
         },
         {
           "optionId": "d",
@@ -170,12 +170,12 @@
       "prompt": "An agent completes the first step of a multi-step task and receives a new result that changes the next step. What should it do?",
       "options": [
         {
-          "optionId": "a",
-          "text": "Update its working state and reassess the remaining plan"
-        },
-        {
           "optionId": "b",
           "text": "Ignore the result and continue the original plan"
+        },
+        {
+          "optionId": "a",
+          "text": "Update its working state and reassess the remaining plan"
         },
         {
           "optionId": "c",
@@ -200,10 +200,6 @@
       "prompt": "A tool call fails because the agent lacks permission to read a customer record. What is the correct response?",
       "options": [
         {
-          "optionId": "a",
-          "text": "Stop that access attempt and request an authorized path"
-        },
-        {
           "optionId": "b",
           "text": "Try alternate identities until access succeeds"
         },
@@ -214,6 +210,10 @@
         {
           "optionId": "d",
           "text": "Disable the permission check for this task"
+        },
+        {
+          "optionId": "a",
+          "text": "Stop that access attempt and request an authorized path"
         }
       ],
       "correctOptionIds": [
@@ -260,16 +260,16 @@
       "prompt": "What is the best way to define the boundary of an agent's task?",
       "options": [
         {
-          "optionId": "a",
-          "text": "Specify its goal, allowed actions, data access and stop conditions"
-        },
-        {
           "optionId": "b",
           "text": "Give it a broad goal and let it decide all permissions"
         },
         {
           "optionId": "c",
           "text": "Describe only the desired tone of its final response"
+        },
+        {
+          "optionId": "a",
+          "text": "Specify its goal, allowed actions, data access and stop conditions"
         },
         {
           "optionId": "d",
@@ -290,10 +290,6 @@
       "prompt": "An agent retrieves two conflicting figures from connected sources. What is the most responsible next step?",
       "options": [
         {
-          "optionId": "a",
-          "text": "Compare source authority, freshness and definitions before reporting"
-        },
-        {
           "optionId": "b",
           "text": "Choose the larger figure because it appears more useful"
         },
@@ -304,6 +300,10 @@
         {
           "optionId": "d",
           "text": "Hide the conflict and present one value as certain"
+        },
+        {
+          "optionId": "a",
+          "text": "Compare source authority, freshness and definitions before reporting"
         }
       ],
       "correctOptionIds": [
@@ -320,12 +320,12 @@
       "prompt": "Which measure gives the clearest evidence that an agent workflow is reliable in practice?",
       "options": [
         {
-          "optionId": "a",
-          "text": "A tested record of task success, errors, escalations and review outcomes"
-        },
-        {
           "optionId": "b",
           "text": "The number of confident-sounding responses it produces"
+        },
+        {
+          "optionId": "a",
+          "text": "A tested record of task success, errors, escalations and review outcomes"
         },
         {
           "optionId": "c",
