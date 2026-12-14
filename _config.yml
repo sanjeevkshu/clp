@@ -12,6 +12,7 @@ plugins: []
 security:
   media_hosts:
     - "https://res.cloudinary.com"
+  cloudinary_cloud_name: "clp"
 
 # Public analytics identifiers; no credentials or secrets are stored here.
 # Collection is enabled only on production and only after visitor opt-in.
