@@ -2,7 +2,7 @@
 title: "AI Agents: Chatbot Se Aage Kya? — Knowledge Check"
 description: "Test your understanding of AI agents, planning, tool use and human oversight with a fully authored ten-question CLP Conversations knowledge check."
 permalink: /learn/conversations/ai-agents-foundations/
-image: /assets/images/clp-ai-agents-quiz-hero.webp
+image: /assets/images/clp-ai-agents-quiz-hero.png
 image_alt: "Young learner exploring an AI workflow with a mentor in a contemporary learning space"
 category: "CLP Conversations"
 video_banner:
