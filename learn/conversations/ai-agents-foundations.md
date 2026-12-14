@@ -1,16 +1,16 @@
 ---
 title: "AI Agents: Chatbot Se Aage Kya? — Knowledge Check"
-description: "Test your understanding of AI agents, tool use and human oversight with this short CLP Conversations knowledge check."
+description: "Test your understanding of AI agents, planning, tool use and human oversight with a fully authored ten-question CLP Conversations knowledge check."
 permalink: /learn/conversations/ai-agents-foundations/
-image: /assets/images/clp-ai-agents-quiz-banner.svg
-image_alt: "A learner exploring an AI workflow with a human review checkpoint"
+image: /assets/images/clp-ai-agents-quiz-hero.webp
+image_alt: "Young learner exploring an AI workflow with a mentor in a contemporary learning space"
 category: "CLP Conversations"
 video_banner:
   enabled: true
   media:
     mode: native
-    poster: /assets/images/clp-ai-agents-quiz-banner.svg
-    posterAlt: A learner exploring an AI workflow with a human review checkpoint
+    poster: /assets/images/clp-ai-agents-quiz-hero.webp
+    posterAlt: Young learner exploring an AI workflow with a mentor in a contemporary learning space
     sources: []
   playback:
     autoplay: true
@@ -21,6 +21,10 @@ video_banner:
     preload: metadata
   presentation:
     overlay: quiz
+  content:
+    eyebrow: "CLP CONVERSATIONS · ARTIFICIAL INTELLIGENCE"
+    headline: "AI Agents: Chatbot Se Aage Kya?"
+    description: "Go beyond the buzzwords. Explore the foundations of agent workflows, tool use, planning and responsible human oversight."
   accessibility:
     label: AI Agents knowledge check introduction
     decorative: true
@@ -29,10 +33,13 @@ video_banner:
 ---
 {% include video-banner.html config=page.video_banner %}
 <article class="prose learning-article">
-  <p class="card-kicker">CLP CONVERSATIONS · ARTIFICIAL INTELLIGENCE</p>
-  <h1>AI Agents: Chatbot Se Aage Kya?</h1>
-  <p class="article-lede">A short knowledge check to help you connect the ideas from the AI Agents explainer with practical judgement. Read the <a href="{{ '/learn/ai-agents/' | relative_url }}">AI Agents learning article</a> first if you have not explored it yet.</p>
-  <div class="conversation-quiz-callout"><strong>What you will explore</strong><ul><li>What makes a workflow agent-style</li><li>Why agents use tools</li><li>Where human oversight matters</li></ul><p>This is formative feedback—not a certificate or formal assessment.</p></div>
+  <p class="card-kicker">YOUR LEARNING CHECKPOINT</p>
+  <h2>Put the foundations into practice</h2>
+  <p class="article-lede">Work through ten questions that move from foundational ideas to practical judgement. Each answer includes an explanation, and an optional hint is available when you need a nudge.</p>
+  <div class="article-cta-group">
+    <a class="content-button content-button-secondary" href="{{ '/learn/ai-agents/' | relative_url }}">Read the AI Agents learning article</a>
+    <a class="content-button content-button-secondary" href="{{ '/learn/conversations/' | relative_url }}">Back to CLP Conversations</a>
+  </div>
+  <p>This is a formative learning experience, not a certificate or formal assessment. Your answers and score are processed in this browser and are not sent as answer-level analytics.</p>
 </article>
-{% include quiz.html data="/assets/data/quiz/registry.json" quiz_id="ai-agents-foundations" kicker="CLP CONVERSATIONS" title="AI Agents: Foundations" description="Answer three questions, review the explanations and discover the topics worth revisiting." %}
-<p class="article-library-nav"><a class="content-button content-button-secondary" href="{{ '/learn/conversations/' | relative_url }}">← Back to CLP Conversations</a></p>
+{% include quiz.html data="/assets/data/quiz/registry.json" quiz_id="ai-agents-foundations" kicker="CLP CONVERSATIONS" title="AI Agents: Foundations" description="Ten authored questions. Clear feedback. Practical next steps." %}
