@@ -18,8 +18,10 @@ Quiz data references canonical published articles; answers remain in browser mem
       <button class="btn btn-primary" type="button" data-quiz-start>Start quiz</button>
     </div>
     <div class="clp-quiz__player" data-quiz-player hidden>
+      <p class="clp-quiz__category" data-quiz-category-label></p>
       <p class="clp-quiz__progress" data-quiz-progress></p>
       <h3 data-quiz-question></h3>
+      <details class="clp-quiz__hint" data-quiz-hint-toggle><summary>Need a hint?</summary><p data-quiz-hint></p></details>
       <fieldset data-quiz-options><legend class="sr-only">Answer options</legend></fieldset>
       <div class="clp-quiz__actions"><button class="btn btn-primary" type="button" data-quiz-submit>Check answer</button><button class="btn btn-secondary" type="button" data-quiz-next hidden>Next question</button></div>
       <div class="clp-quiz__explanation" data-quiz-explanation hidden aria-live="polite"></div>
