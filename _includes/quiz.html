@@ -14,7 +14,7 @@ Questions, answers and score remain in browser memory and are never transmitted.
       <label for="clp-quiz-category">Learning category</label>
       <select id="clp-quiz-category" data-quiz-category aria-label="Choose a learning category"></select>
       <label for="clp-quiz-article">Knowledge check</label>
-      <select id="clp-quiz-article" data-quiz-article aria-label="Choose a learning article"></select>
+      <select id="clp-quiz-article" data-quiz-article aria-label="Choose a knowledge check"></select>
       <div class="clp-quiz__actions">
         <button class="content-button" type="button" data-quiz-start>Start knowledge check</button>
       </div>
@@ -40,7 +40,7 @@ Questions, answers and score remain in browser memory and are never transmitted.
       <h4>Topic-wise strength comparison</h4>
       <p class="clp-quiz__chart-note">Compare your accuracy across each learning topic. Each bar is scaled from 0% to 100%.</p>
       <div class="clp-quiz__topic-chart" data-quiz-breakdown role="list" aria-label="Topic-wise performance comparison"></div>
-      <h4>Recommended next steps</h4>
+      <h4 data-quiz-recommendations-title>Recommended next steps</h4>
       <ul data-quiz-recommendations></ul>
       <p class="clp-quiz__benchmark" data-quiz-benchmark hidden></p>
       <p class="clp-quiz__privacy">Your answers and score are calculated in this browser. They are not sent to CLP analytics.</p>
