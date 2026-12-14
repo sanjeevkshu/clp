@@ -16,7 +16,7 @@
       "articleId": "ai-agents",
       "articleTitle": "AI Agents",
       "articleUrl": "/learn/ai-agents/",
-      "quizFile": "/assets/data/quiz/ai-agents-foundations.json",
+      "quizFile": "ai-agents-foundations.json",
       "status": "published"
     }
   ]
