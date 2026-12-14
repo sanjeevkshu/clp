@@ -18,7 +18,6 @@
 .clp-quiz fieldset label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line,#d9e5ef);border-radius:12px;background:var(--surface,#fff);cursor:pointer}
 .clp-quiz input{accent-color:var(--aqua,#00a7e9);width:18px;height:18px;flex:0 0 auto}
 .clp-quiz__actions{display:flex;flex-wrap:wrap;gap:10px}
-.clp-quiz__explanation{padding:16px;border-left:4px solid var(--aqua,#00a7e9);border-radius:8px;background:var(--surface,#fff);line-height:1.65}
 .clp-quiz__score{font-size:clamp(1.8rem,4vw,3rem);font-weight:850;color:var(--aqua-deep,#087eb5)}
 .clp-quiz__results [data-quiz-breakdown]{display:grid;gap:8px}
 .clp-quiz__results [data-quiz-breakdown] p{margin:0;padding:12px;border-radius:10px;background:var(--surface,#fff)}
@@ -38,12 +37,7 @@ html[data-theme="dark"] .clp-quiz{background:var(--surface-soft,#142a43);color:v
 .clp-video-banner--conversations .clp-video-banner__content,.clp-video-banner--quiz .clp-video-banner__content{padding:clamp(54px,8vw,92px) 0}
 .clp-video-banner--conversations .clp-video-banner__poster,.clp-video-banner--quiz .clp-video-banner__poster{background-size:cover;background-position:center 42%}
 .clp-quiz__category{margin:0;color:var(--aqua-deep,#087eb5);font-size:.78rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-.clp-quiz__hint{padding:12px 16px;border:1px solid var(--line,#d9e5ef);border-radius:12px;background:var(--surface,#fff)}
-.clp-quiz__hint summary{min-height:24px;font-weight:750;cursor:pointer}
-.clp-quiz__hint p{margin:10px 0 0;line-height:1.6;color:var(--muted,#52677b)}
 .clp-quiz__options label:focus-within,.clp-quiz fieldset label:focus-within{outline:3px solid var(--aqua,#00a7e9);outline-offset:2px}
-html[data-theme="dark"] .clp-quiz__hint{background:var(--surface,#10243e);color:var(--text,#f4f8fc)}
-html[data-theme="dark"] .clp-quiz__hint p{color:var(--muted,#c0d1e2)}
 html[data-theme="light"] .clp-video-banner--conversations .clp-video-banner__shade,
 html[data-theme="light"] .clp-video-banner--quiz .clp-video-banner__shade{background:linear-gradient(90deg,rgba(248,250,252,.94),rgba(248,250,252,.78) 58%,rgba(248,250,252,.16))}
 html[data-theme="light"] .clp-video-banner--conversations .clp-video-banner__content h1,
