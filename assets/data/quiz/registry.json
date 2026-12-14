@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "categories": [
+    {
+      "categoryId": "artificial-intelligence",
+      "label": "Artificial Intelligence",
+      "articleIds": [
+        "ai-agents"
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "quizId": "ai-agents-foundations",
+      "categoryId": "artificial-intelligence",
+      "articleId": "ai-agents",
+      "articleTitle": "AI Agents",
+      "articleUrl": "/learn/ai-agents/",
+      "quizFile": "/assets/data/quiz/ai-agents-foundations.json",
+      "status": "published"
+    }
+  ]
+}
