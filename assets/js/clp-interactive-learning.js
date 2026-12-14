@@ -9,6 +9,7 @@
       video.addEventListener("error", () => { video.hidden = true; video.removeAttribute("autoplay"); button.hidden = true; });
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       if (reduceMotion.matches) { video.pause(); button.hidden = true; return; }
+      if (video.autoplay) { const autoplayAttempt = video.play(); if (autoplayAttempt && typeof autoplayAttempt.catch === "function") autoplayAttempt.catch(fallbackToPoster); }
       button.addEventListener("click", () => {
         if (video.paused) {
           const attempt = video.play();
