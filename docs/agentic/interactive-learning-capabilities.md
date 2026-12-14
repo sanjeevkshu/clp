@@ -346,3 +346,11 @@ Do not make benchmark integration a prerequisite for the quiz MVP.
 - The landing page presents published quiz articles as cards. Each quiz article uses the shared quiz component in fixed-quiz mode through the registry's stable quiz ID.
 - Both pages author the reusable video banner through page front matter. A supplied poster is mandatory; video sources are optional. Native muted autoplay is attempted only when an approved source exists and reduced motion is not requested. On media error or autoplay rejection, the video is hidden and the poster remains visible.
 - Validate both route previews independently before approval.
+
+
+### Standalone quiz and answer-order rules
+
+- A quiz may be article-linked or standalone. Standalone quiz records use `article: null`; registry entries use `articleId: null` and `articleUrl: null`. The quiz article page still lives under `/learn/conversations/`.
+- Set `settings.shuffleOptions: true` when option order should vary. The shared quiz engine uses a Fisher–Yates shuffle at the start of each attempt; correctness remains tied to stable `optionId` values, never display position.
+- Vary the authored option order in the JSON as well. Do not author every correct answer as the first option. Validate that every `correctOptionIds` value matches exactly one option in its question.
+- Keep the source provenance clear in the quiz page. When the quiz is based on a playbook or PDF rather than a reference article, name that source in the introduction and state that no separate reference article is required.
