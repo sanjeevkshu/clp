@@ -6,8 +6,8 @@ video_banner:
   enabled: true
   media:
     mode: native
-    poster: /assets/images/clp-conversations-banner.svg
-    posterAlt: A young learner and mentor exchanging ideas in a welcoming learning space
+    poster: /assets/images/clp-conversations-hero.webp
+    posterAlt: Young learners and a mentor sharing ideas in a bright, contemporary learning space
     sources: []
   playback:
     autoplay: true
@@ -18,6 +18,10 @@ video_banner:
     preload: metadata
   presentation:
     overlay: conversations
+  content:
+    eyebrow: "LEARN · APPLY · EVOLVE"
+    headline: "Ideas grow when we explore them together."
+    description: "Guided conversations and knowledge checks that turn curiosity into understanding—and understanding into action."
   accessibility:
     label: CLP Conversations introduction
     decorative: true
@@ -29,18 +33,31 @@ faq_items:
       CLP Conversations is a learning stream that invites you to explore an idea, test your understanding and reflect on how it applies in real life.
   - question: "Do I need to read the article before taking a quiz?"
     answer: >-
-      We recommend reading the linked article first. Each knowledge check is designed to reinforce the concepts and point you toward useful next steps.
+      We recommend reading the linked article first. Each knowledge check reinforces the concepts and points you toward useful next steps.
   - question: "Are quiz results certificates or formal assessments?"
     answer: >-
       No. The pilot provides formative feedback for learning. It is not a credential, psychometric assessment or formal qualification.
 ---
 {% include video-banner.html config=page.video_banner %}
-<section class="section" id="conversation-quizzes" aria-labelledby="conversation-quizzes-title">
-  <div class="section-heading"><div><h1 id="conversation-quizzes-title">CLP Conversations</h1><p class="eyebrow">START A CONVERSATION</p><h2>Explore. Reflect. Learn.</h2><p class="section-subtitle">Each card connects a CLP learning article with a short, formative knowledge check.</p></div></div>
-  <div class="conversation-card-grid">
-    <article class="conversation-card">
-      <a class="conversation-card__image" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}" aria-label="Open AI Agents foundations knowledge check"><img src="{{ '/assets/images/clp-ai-agents-quiz-banner.svg' | relative_url }}" alt="A learner exploring an AI workflow with a human review checkpoint" loading="lazy"></a>
-      <div class="conversation-card__body"><p class="card-kicker">ARTIFICIAL INTELLIGENCE · FIRST PILOT</p><h3>AI Agents: Chatbot Se Aage Kya?</h3><p>Explore the difference between chatbots and agent-style workflows, understand tool use, and keep human oversight in view.</p><p class="conversation-card__meta">3 questions · Foundational knowledge check</p><a class="btn btn-primary" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}">Start the conversation</a><a class="conversation-card__text-link" href="{{ '/learn/ai-agents/' | relative_url }}">Read the learning article first</a></div>
+<section class="section learn-resources" id="conversation-quizzes" aria-labelledby="conversation-quizzes-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">START A CONVERSATION</p>
+      <h2 id="conversation-quizzes-title">Explore. Reflect. Learn.</h2>
+      <p class="section-subtitle">Each knowledge check connects a CLP learning article with practical questions, clear explanations and a useful next step.</p>
+    </div>
+  </div>
+  <div class="learn-resource-grid">
+    <article class="learn-resource-card">
+      <img class="learn-resource-art" src="{{ '/assets/images/clp-ai-agents-quiz-hero.webp' | relative_url }}" alt="Young learner exploring an AI workflow with a mentor in a modern learning space" loading="lazy">
+      <div class="learn-resource-copy">
+        <p class="card-kicker">ARTIFICIAL INTELLIGENCE · FIRST PILOT</p>
+        <h3>AI Agents: Chatbot Se Aage Kya?</h3>
+        <p>Explore how agent-style workflows plan tasks, use tools, work within permissions and keep people in control of consequential actions.</p>
+        <p class="conversation-card__meta">10 questions · Foundational to intermediate</p>
+        <a class="learn-card-button" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}">Start the knowledge check <span aria-hidden="true">↗</span></a>
+        <a class="content-button content-button-secondary" href="{{ '/learn/ai-agents/' | relative_url }}">Read the AI Agents article</a>
+      </div>
     </article>
   </div>
 </section>
