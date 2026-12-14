@@ -34,5 +34,5 @@ video_banner:
   <p class="article-lede">A short knowledge check to help you connect the ideas from the AI Agents explainer with practical judgement. Read the <a href="{{ '/learn/ai-agents/' | relative_url }}">AI Agents learning article</a> first if you have not explored it yet.</p>
   <div class="conversation-quiz-callout"><strong>What you will explore</strong><ul><li>What makes a workflow agent-style</li><li>Why agents use tools</li><li>Where human oversight matters</li></ul><p>This is formative feedback—not a certificate or formal assessment.</p></div>
 </article>
-{% include quiz.html data="/assets/data/quiz/registry.json" quiz_id="ai-agents-foundations" title="AI Agents: Foundations" description="Answer three questions, review the explanations and discover the topics worth revisiting." %}
+{% include quiz.html data="/assets/data/quiz/registry.json" quiz_id="ai-agents-foundations" kicker="CLP CONVERSATIONS" title="AI Agents: Foundations" description="Answer three questions, review the explanations and discover the topics worth revisiting." %}
 <p class="article-library-nav"><a class="content-button content-button-secondary" href="{{ '/learn/conversations/' | relative_url }}">← Back to CLP Conversations</a></p>
