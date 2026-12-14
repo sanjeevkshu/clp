@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0",
+  "quizId": "ai-agents-foundations",
+  "version": "1.0.0",
+  "status": "published",
+  "title": "AI Agents: Foundations",
+  "category": {
+    "id": "artificial-intelligence",
+    "label": "Artificial Intelligence"
+  },
+  "article": {
+    "articleId": "ai-agents",
+    "title": "AI Agents",
+    "url": "/learn/ai-agents/",
+    "contentVersion": "pilot"
+  },
+  "settings": {
+    "questionSelection": "all",
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showExplanations": "after-submit",
+    "allowRetake": true,
+    "passPercentage": 70,
+    "retainAttempts": "local-opt-in"
+  },
+  "topics": [
+    {
+      "topicId": "agent-fundamentals",
+      "label": "Agent fundamentals"
+    },
+    {
+      "topicId": "tool-use",
+      "label": "Tool use"
+    },
+    {
+      "topicId": "human-oversight",
+      "label": "Human oversight"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "q001",
+      "topicId": "agent-fundamentals",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Which statement best describes an AI agent?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "A system that can pursue a goal through steps and tools"
+        },
+        {
+          "optionId": "b",
+          "text": "A static document repository"
+        },
+        {
+          "optionId": "c",
+          "text": "A fixed rule with no ability to act"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "An agent can work toward a goal through steps and tools within defined boundaries.",
+      "points": 1
+    },
+    {
+      "questionId": "q002",
+      "topicId": "tool-use",
+      "difficulty": "foundational",
+      "type": "single-select",
+      "prompt": "Why might an agent use a tool?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "To extend its ability to retrieve information or take an action"
+        },
+        {
+          "optionId": "b",
+          "text": "To remove the need for permissions"
+        },
+        {
+          "optionId": "c",
+          "text": "To guarantee every output is correct"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "Tools let an agent interact with systems or information sources, subject to access and validation.",
+      "points": 1
+    },
+    {
+      "questionId": "q003",
+      "topicId": "human-oversight",
+      "difficulty": "intermediate",
+      "type": "single-select",
+      "prompt": "What is a sound oversight pattern for a consequential action?",
+      "options": [
+        {
+          "optionId": "a",
+          "text": "Allow the agent to proceed without constraints"
+        },
+        {
+          "optionId": "b",
+          "text": "Require appropriate authorization, boundaries and review"
+        },
+        {
+          "optionId": "c",
+          "text": "Hide the action from the user"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "Consequential actions need clear permissions, safeguards and suitable human review.",
+      "points": 1
+    }
+  ],
+  "recommendations": [
+    {
+      "topicId": "agent-fundamentals",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Revisit CLP's AI Agents learning article"
+    },
+    {
+      "topicId": "tool-use",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Explore tool use in AI agents"
+    },
+    {
+      "topicId": "human-oversight",
+      "articleId": "ai-agents",
+      "url": "/learn/ai-agents/",
+      "label": "Review human oversight and responsible use"
+    }
+  ],
+  "benchmark": null
+}
