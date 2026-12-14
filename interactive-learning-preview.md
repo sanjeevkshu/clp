@@ -4,6 +4,7 @@ title: Interactive Learning Preview
 description: Private PR preview of CLP's responsive video banner and quiz learning experience.
 permalink: /interactive-learning-preview/
 noindex: true
+sitemap: false
 ---
 <section class="section">
   <div class="prose">
