@@ -47,13 +47,17 @@
         status.hidden = true;
         const loadQuiz = async (record) => {
           if (!record || record.status !== "published") throw new Error("This quiz is not published.");
-          const quizUrl = new URL(record.quizFile, root.dataset.quizSrc);
+          const registryUrl = new URL(root.dataset.quizSrc, window.location.href);
+          const quizUrl = new URL(record.quizFile, registryUrl);
           const res = await fetch(quizUrl, { credentials: "same-origin" });
           if (!res.ok) throw new Error("This quiz is temporarily unavailable.");
           const quiz = await res.json();
-          if (quiz.status !== "published" || !Array.isArray(quiz.questions) || !quiz.questions.length) throw new Error("This quiz is not ready to take.");
+          if (quiz.status !== "published" || !Array.isArray(quiz.questions) || quiz.questions.length < 10) throw new Error("This quiz is not ready to take: the published question set must contain at least 10 questions.");
+          if (quiz.questions.some((q) => !q.prompt || !Array.isArray(q.options) || q.options.length !== 4 || !Array.isArray(q.correctOptionIds) || !q.explanation || !q.hint)) throw new Error("This quiz contains an incomplete question. Please try again later.");
           if (quiz.quizId !== record.quizId || quiz.article?.articleId !== record.articleId || quiz.category?.id !== record.categoryId) throw new Error("Quiz mapping does not match the published registry.");
           state.quiz = quiz; state.index = 0; state.answers = [];
+          const categoryLabel = button("[data-quiz-category-label]");
+          if (categoryLabel) text(categoryLabel, quiz.category?.label || record.categoryId);
           selector.hidden = true; player.hidden = false; results.hidden = true;
           renderQuestion();
         };
@@ -101,6 +105,10 @@
           button("[data-quiz-submit]").hidden = false;
           button("[data-quiz-next]").hidden = true;
           button("[data-quiz-explanation]").hidden = true;
+          const hint = button("[data-quiz-hint]");
+          if (hint) { text(hint, q.hint); hint.hidden = false; }
+          const hintToggle = button("[data-quiz-hint-toggle]");
+          if (hintToggle) hintToggle.open = false;
         }
         button("[data-quiz-submit]").addEventListener("click", () => {
           const q = state.quiz.questions[state.index];
