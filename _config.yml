@@ -6,7 +6,12 @@ lang: "en"
 markdown: kramdown
 permalink: pretty
 exclude: [README.md, AGENTS.md, Gemfile, Gemfile.lock, docs, skills, vendor]
-plugins: []\n\n# Explicitly approved external media origins; empty until a host is approved.\nsecurity:\n  media_hosts: []
+plugins: []
+
+# Approved external media origins. Cloudinary direct delivery is used for native video.
+security:
+  media_hosts:
+    - "https://res.cloudinary.com"
 
 # Public analytics identifiers; no credentials or secrets are stored here.
 # Collection is enabled only on production and only after visitor opt-in.
