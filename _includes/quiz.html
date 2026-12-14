@@ -2,7 +2,7 @@
 CLP Quiz component. Pass a generated JSON URL through include.data.
 Quiz data references canonical published articles; answers remain in browser memory and are never transmitted.
 {% endcomment %}
-<section class="clp-quiz" data-clp-quiz data-quiz-src="{{ include.data | relative_url }}" aria-labelledby="clp-quiz-title">
+<section class="clp-quiz" data-clp-quiz data-quiz-src="{{ include.data | relative_url }}" {% if include.quiz_id %}data-quiz-id="{{ include.quiz_id | escape }}"{% endif %} aria-labelledby="clp-quiz-title">
   <div class="clp-quiz__intro">
     <p class="card-kicker">CLP CHALLENGE LAB</p>
     <h2 id="clp-quiz-title">{{ include.title | default: "Check your understanding" | escape }}</h2>
