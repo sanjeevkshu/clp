@@ -1,6 +1,6 @@
 # Interactive Learning Capabilities — Agentic Feature Specification
 
-**Status:** Proposed architecture; implementation not yet started  
+**Status:** Pilot implementation in PR #35; preview and production approval pending  
 **Audience:** Students and young aspirants first; working professionals and career shifters second  
 **Brand promise:** Learn. Apply. Evolve.
 
@@ -52,8 +52,8 @@ Authors configure a banner through existing page front matter or a reusable cont
       "media": {
         "mode": "native",
         "sources": [
-          {"src": "https://media.example.org/clp/hero.webm", "type": "video/webm"},
-          {"src": "https://media.example.org/clp/hero.mp4", "type": "video/mp4"}
+          {"src": "https://res.cloudinary.com/clp/video/upload/<version>/<public-id>.webm", "type": "video/webm"},
+          {"src": "https://res.cloudinary.com/clp/video/upload/<version>/<public-id>.mp4", "type": "video/mp4"}
         ],
         "mobileSources": [],
         "poster": "/assets/images/hero-poster.webp",
@@ -89,7 +89,9 @@ Authors configure a banner through existing page front matter or a reusable cont
       }
     }
 
-Example host and copy are illustrative, not approved production media. Validate URL protocol and host against configured allowlists.
+Cloudinary is the selected media host for the MVP; the approved cloud name is `clp`. The URL pattern above is illustrative: replace `<version>` and `<public-id>` with the actual Cloudinary delivery path after an asset is uploaded. Do not commit a placeholder URL as a live source. The `https://res.cloudinary.com` origin is allowlisted for native media, and authoring is constrained to the `clp` cloud path. Direct MP4/WebM delivery is used; no Cloudinary Player or iframe is required for the MVP.
+
+**Open infrastructure decision:** whether to introduce a CLP-owned edge/proxy route (for example, `clpvriksha.com/media/*`) in front of Cloudinary. This is parked and is not part of this PR's implementation. The current delivery model uses direct Cloudinary URLs.
 
 ### Security and operations
 - Add only approved video hosts to CSP media-src; keep frame-src separate for approved iframe providers. Never use blanket https: allowances.
@@ -318,19 +320,20 @@ Agents may propose and prepare; only authorized human approval can publish conte
 ## 9. Delivery sequence
 
 1. Approve JSON contracts, taxonomy mapping, benchmark policy and CMS flow.
-2. Video banner MVP: native MP4/WebM, poster, responsive layout, reduced motion, CSP allowlist and authoring docs.
+2. Video banner MVP: native MP4/WebM from Cloudinary (`clp`), poster, responsive layout, reduced motion, CSP allowlist and authoring docs.
 3. Quiz MVP: registry, category/article mapping, player, scoring, explanations, local learner insight and recommendations.
 4. Benchmark capability: register, source validation, versioned snapshots, expiry/review indicators and human approval.
 5. Accessibility, performance, SEO/AEO/GEO, privacy and end-to-end hardening.
-6. Editorial pilot on one existing published article; gather feedback before expansion.
-7. Scale through the same editorial lifecycle.
+6. Editorial pilot order: AI Agents; Data Literacy; 30-Day AI Learning Plan; Seven-Day AI Productivity Challenge; Learning Habit Kaise Banayein? The final two use applied checkpoints/self-assessment rather than only right/wrong scoring.
+7. Gather feedback and scale through the same editorial lifecycle.
 
 Do not make benchmark integration a prerequisite for the quiz MVP.
 
-## 10. Open decisions before implementation
+## 10. Open decisions
 
-- Approved media host/CDN and whether iframe providers are needed in release one.
+- Whether and when to add a CLP-owned edge/proxy in front of Cloudinary; parked for a later architecture decision.
+- Whether iframe providers are needed in a future release; not required for the native-video MVP.
 - Exact category taxonomy IDs to reuse from current content library.
-- First pilot article/quiz and question count.
+- Confirm pilot content sequencing and editorial approval for each quiz.
 - Benchmark source selection and whether a genuinely comparable measure exists.
 - Whether aggregate quiz completion measurement is needed beyond existing consented analytics.
