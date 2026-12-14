@@ -44,7 +44,7 @@ faq_items:
     <div>
       <p class="eyebrow">START A CONVERSATION</p>
       <h2 id="conversation-quizzes-title">Explore. Reflect. Learn.</h2>
-      <p class="section-subtitle">Each knowledge check connects a CLP learning article with practical questions, clear explanations and a useful next step.</p>
+      <p class="section-subtitle">Each knowledge check connects a CLP learning article with practical questions, a consolidated learning review and useful next steps.</p>
     </div>
   </div>
   <div class="learn-resource-grid">
@@ -55,8 +55,10 @@ faq_items:
         <h3>AI Agents: Chatbot Se Aage Kya?</h3>
         <p>Explore how agent-style workflows plan tasks, use tools, work within permissions and keep people in control of consequential actions.</p>
         <p class="conversation-card__meta">10 questions · Foundational to intermediate</p>
-        <a class="learn-card-button" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}">Start the knowledge check <span aria-hidden="true">↗</span></a>
-        <a class="content-button content-button-secondary" href="{{ '/learn/ai-agents/' | relative_url }}">Read the AI Agents article</a>
+        <div class="conversation-card__actions">
+          <a class="content-button" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}">Start the knowledge check <span aria-hidden="true">↗</span></a>
+          <a class="content-button content-button-secondary" href="{{ '/learn/ai-agents/' | relative_url }}">Read the AI Agents article</a>
+        </div>
       </div>
     </article>
   </div>
