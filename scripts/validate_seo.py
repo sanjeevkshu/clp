@@ -66,7 +66,7 @@ else:
 if MODE == "production" and (ROOT / "perspective" / "index.html").exists(): fail("Production build must not generate the unpublished legacy /perspective/ route")
 if sitemap_file.exists():
     sitemap = sitemap_file.read_text(encoding="utf-8"); urls = re.findall(r"<loc>(.*?)</loc>", sitemap); paths = [urlparse(url).path.rstrip("/") or "/" for url in urls]
-    for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/", "/learn/conversations/", "/learn/conversations/ai-agents-foundations/"):
+    for route in ("/", "/learn/", "/learn/ai-agents/", "/learn/30-day-ai-plan/", "/learn/7-day-ai-challenge/", "/learn/build-a-learning-habit/", "/learn/data-literacy-for-decisions/", "/learn/perspective/", "/learn/conversations/", "/learn/conversations/ai-agents-foundations/", "/learn/conversations/2026-general-knowledge-outlook/"):
         if (route.rstrip("/") or "/") not in paths: fail(f"Sitemap missing required route: {route}")
     if any("/previews/" in url for url in urls): fail("Sitemap must not include pull-request preview URLs")
     if any(urlparse(url).path.rstrip("/") == "/interactive-learning-preview" for url in urls): fail("Sitemap must not include the noindex interactive learning preview")
@@ -76,9 +76,11 @@ if sitemap_file.exists():
 # Conversations release routes must ship their page-specific artwork and social metadata.
 conversations_page = ROOT / "learn" / "conversations" / "index.html"
 agents_page = ROOT / "learn" / "conversations" / "ai-agents-foundations" / "index.html"
+general_knowledge_page = ROOT / "learn" / "conversations" / "2026-general-knowledge-outlook" / "index.html"
 for page_path, asset_path in (
     (conversations_page, "assets/images/clp-conversation-hero.png"),
     (agents_page, "assets/images/clp-ai-agents-quiz-hero.png"),
+    (general_knowledge_page, "assets/images/clp-2026-knowledge-check-hero.png"),
 ):
     if not page_path.exists():
         fail(f"Missing required Conversations route: {page_path.relative_to(ROOT)}")
