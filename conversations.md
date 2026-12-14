@@ -44,7 +44,7 @@ faq_items:
     <div>
       <p class="eyebrow">START A CONVERSATION</p>
       <h2 id="conversation-quizzes-title">Explore. Reflect. Learn.</h2>
-      <p class="section-subtitle">Each knowledge check connects a CLP learning article with practical questions, a consolidated learning review and useful next steps.</p>
+      <p class="section-subtitle">Explore standalone knowledge checks and article-linked quizzes, with a consolidated learning review at the end.</p>
     </div>
   </div>
   <div class="learn-resource-grid">
@@ -58,6 +58,18 @@ faq_items:
         <div class="conversation-card__actions">
           <a class="content-button" href="{{ '/learn/conversations/ai-agents-foundations/' | relative_url }}">Start the knowledge check <span aria-hidden="true">↗</span></a>
           <a class="content-button content-button-secondary" href="{{ '/learn/ai-agents/' | relative_url }}">Read the AI Agents article</a>
+        </div>
+      </div>
+    </article>
+    <article class="learn-resource-card conversation-quiz-card">
+      <img class="learn-resource-art" src="{{ '/assets/images/clp-2026-knowledge-check-card.png' | relative_url }}" alt="Illustrated overview of India's and the world's developments across technology, education, economy and sport" loading="lazy">
+      <div class="learn-resource-copy">
+        <p class="card-kicker">GENERAL KNOWLEDGE · 2026 INTELLIGENCE SERIES</p>
+        <h3>2026 General Knowledge &amp; Strategic Outlook</h3>
+        <p>Test your recall across India's national and global developments, science and technology, careers, education, sports, economy and the 2027–2031 outlook.</p>
+        <p class="conversation-card__meta">10 questions · Source-based knowledge check</p>
+        <div class="conversation-card__actions">
+          <a class="content-button" href="{{ '/learn/conversations/2026-general-knowledge-outlook/' | relative_url }}">Start the knowledge check <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </article>
