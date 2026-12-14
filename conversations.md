@@ -6,7 +6,7 @@ video_banner:
   enabled: true
   media:
     mode: native
-    poster: /assets/images/clp-conversations-hero.webp
+    poster: /assets/images/clp-conversation-hero.png
     posterAlt: Young learners and a mentor sharing ideas in a bright, contemporary learning space
     sources: []
   playback:
@@ -49,7 +49,7 @@ faq_items:
   </div>
   <div class="learn-resource-grid">
     <article class="learn-resource-card">
-      <img class="learn-resource-art" src="{{ '/assets/images/clp-ai-agents-quiz-hero.webp' | relative_url }}" alt="Young learner exploring an AI workflow with a mentor in a modern learning space" loading="lazy">
+      <img class="learn-resource-art" src="{{ '/assets/images/clp-ai-agents-quiz-hero.png' | relative_url }}" alt="Young learner exploring an AI workflow with a mentor in a modern learning space" loading="lazy">
       <div class="learn-resource-copy">
         <p class="card-kicker">ARTIFICIAL INTELLIGENCE · FIRST PILOT</p>
         <h3>AI Agents: Chatbot Se Aage Kya?</h3>
