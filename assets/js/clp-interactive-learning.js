@@ -200,6 +200,10 @@
         const max = state.answers.reduce((sum, answer) => sum + (answer?.max || 0), 0);
         const percentage = max ? Math.round(total / max * 100) : 0;
         setText(el("[data-quiz-score]"), percentage + "% — " + total + " of " + max + " points");
+        const scoreVisual = el("[data-quiz-score-visual]");
+        scoreVisual.style.setProperty("--score-value", percentage + "%");
+        setText(el("[data-quiz-score-value]"), percentage + "%");
+        scoreVisual.setAttribute("aria-label", "Overall score: " + percentage + " percent, " + total + " of " + max + " points");
 
         const groups = {};
         state.answers.forEach((answer) => {
@@ -211,9 +215,26 @@
         const breakdown = el("[data-quiz-breakdown]");
         breakdown.replaceChildren();
         Object.entries(groups).forEach(([id, value]) => {
-          const row = document.createElement("p");
+          const row = document.createElement("div");
+          row.className = "clp-quiz__topic-result";
           const topic = state.quiz.topics.find((item) => item.topicId === id)?.label || id;
-          setText(row, topic + ": " + Math.round(value.right / value.total * 100) + "% (" + value.right + "/" + value.total + ")");
+          const score = Math.round(value.right / value.total * 100);
+          const label = document.createElement("div");
+          label.className = "clp-quiz__topic-label";
+          setText(label, topic);
+          const meter = document.createElement("div");
+          meter.className = "clp-quiz__topic-meter";
+          meter.setAttribute("role", "meter");
+          meter.setAttribute("aria-label", topic + " performance");
+          meter.setAttribute("aria-valuemin", "0");
+          meter.setAttribute("aria-valuemax", "100");
+          meter.setAttribute("aria-valuenow", String(score));
+          const fill = document.createElement("span");
+          fill.style.width = score + "%";
+          meter.append(fill);
+          const valueText = document.createElement("strong");
+          setText(valueText, score + "% · " + value.right + "/" + value.total);
+          row.append(label, meter, valueText);
           breakdown.append(row);
         });
 
