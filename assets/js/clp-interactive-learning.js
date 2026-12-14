@@ -6,7 +6,9 @@
     document.querySelectorAll("[data-video-toggle]").forEach((button) => {
       const video = button.closest(".clp-video-banner")?.querySelector("video");
       if (!video) { button.hidden = true; return; }
-      video.addEventListener("error", () => { video.hidden = true; video.removeAttribute("autoplay"); button.hidden = true; });
+      const fallbackToPoster = () => { video.pause(); video.hidden = true; video.removeAttribute("autoplay"); button.hidden = true; };
+      video.addEventListener("error", fallbackToPoster);
+      video.addEventListener("abort", fallbackToPoster);
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       if (reduceMotion.matches) { video.pause(); button.hidden = true; return; }
       if (video.autoplay) { const autoplayAttempt = video.play(); if (autoplayAttempt && typeof autoplayAttempt.catch === "function") autoplayAttempt.catch(fallbackToPoster); }
