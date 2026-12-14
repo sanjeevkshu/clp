@@ -291,3 +291,56 @@ html[data-theme="dark"] .clp-quiz [data-quiz-options] label:has(input:checked) {
 html[data-theme="dark"] .clp-quiz [data-quiz-options] label:focus-within {
   outline-color:#8cecff!important;
 }
+
+
+/* Results dashboard contrast: keep every score, label and recommendation readable in either theme. */
+.clp-quiz__results,
+.clp-quiz__results h3,
+.clp-quiz__results h4,
+.clp-quiz__results p,
+.clp-quiz__results li,
+.clp-quiz__results strong,
+.clp-quiz__results [data-quiz-score],
+.clp-quiz__results [data-quiz-score-value],
+.clp-quiz__results [data-quiz-recommendations] {
+  color:var(--text,#10243e);
+}
+.clp-quiz__results .clp-quiz__score,
+.clp-quiz__results .clp-quiz__score-value {
+  color:var(--text,#10243e);
+}
+.clp-quiz__results .clp-quiz__score-caption,
+.clp-quiz__results .clp-quiz__chart-note,
+.clp-quiz__results .clp-quiz__privacy,
+.clp-quiz__results .clp-quiz__benchmark {
+  color:var(--muted,#63768d);
+}
+html[data-theme="dark"] .clp-quiz__results,
+html[data-theme="dark"] .clp-quiz__results h3,
+html[data-theme="dark"] .clp-quiz__results h4,
+html[data-theme="dark"] .clp-quiz__results p,
+html[data-theme="dark"] .clp-quiz__results li,
+html[data-theme="dark"] .clp-quiz__results strong,
+html[data-theme="dark"] .clp-quiz__results [data-quiz-score],
+html[data-theme="dark"] .clp-quiz__results [data-quiz-score-value],
+html[data-theme="dark"] .clp-quiz__results [data-quiz-recommendations] {
+  color:#f4f8fc!important;
+}
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__score-caption,
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__chart-note,
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__privacy,
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__benchmark {
+  color:#c2d4e5!important;
+}
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__topic-result,
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__pie-panel {
+  background:#18334f!important;
+  border-color:#58738d!important;
+}
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__topic-track {
+  background:#405b75!important;
+}
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__score-visual::before,
+html[data-theme="dark"] .clp-quiz__results .clp-quiz__pie-total {
+  background:#10243e!important;
+}
