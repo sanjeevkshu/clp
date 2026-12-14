@@ -67,7 +67,7 @@ faq_items:
         <p class="card-kicker">GENERAL KNOWLEDGE · 2026 INTELLIGENCE SERIES</p>
         <h3>2026 General Knowledge &amp; Strategic Outlook</h3>
         <p>Test your recall across India's national and global developments, science and technology, careers, education, sports, economy and the 2027–2031 outlook.</p>
-        <p class="conversation-card__meta">10 questions · Source-based knowledge check</p>
+        <p class="conversation-card__meta">10 questions · Cross-topic knowledge check</p>
         <div class="conversation-card__actions">
           <a class="content-button" href="{{ '/learn/conversations/2026-general-knowledge-outlook/' | relative_url }}">Start the knowledge check <span aria-hidden="true">↗</span></a>
         </div>
