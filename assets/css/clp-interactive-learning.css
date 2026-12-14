@@ -189,3 +189,35 @@ html[data-theme="dark"] .clp-quiz__topic-result{background:var(--surface,#10243e
   .clp-quiz__topic-meter{grid-column:1/-1;grid-row:2}
   .clp-quiz__topic-result strong{grid-column:2;grid-row:1}
 }
+
+
+/* Final CTA contract: both card actions share identical box metrics and alignment. */
+.conversation-card__actions{grid-auto-rows:1fr;align-items:stretch}
+.conversation-card__actions > a.content-button,
+.conversation-card__actions > a.content-button-secondary{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-width:0;min-height:64px;height:100%;margin:0;padding:14px 18px;
+  border-width:1px;border-style:solid;border-radius:14px;line-height:1.3;text-align:center;
+  text-decoration:none;white-space:normal;overflow-wrap:anywhere
+}
+.conversation-card__actions > a.content-button span{flex:0 0 auto}
+@media(max-width:640px){
+  .conversation-card__actions{grid-auto-rows:auto}
+  .conversation-card__actions > a.content-button,
+  .conversation-card__actions > a.content-button-secondary{min-height:52px;height:auto}
+}
+
+/* End-of-quiz answer distribution pie chart. */
+.clp-quiz__pie-panel{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,36px);padding:18px;border:1px solid var(--line,#d9e5ef);border-radius:16px;background:var(--surface,#fff)}
+.clp-quiz__pie{--correct-value:0%;display:grid;place-items:center;width:min(100%,190px);aspect-ratio:1;margin:auto;border-radius:50%;background:conic-gradient(var(--aqua-deep,#087eb5) 0 var(--correct-value),#e5a34b var(--correct-value) 100%);box-shadow:inset 0 0 0 1px #0000000d}
+.clp-quiz__pie-total{display:grid;place-content:center;width:58%;aspect-ratio:1;border-radius:50%;background:var(--surface,#fff);text-align:center;font-size:1.1rem;font-weight:900;color:var(--text,#10243e)}
+.clp-quiz__pie-total small{display:block;font-size:.72rem;font-weight:700;color:var(--muted,#63768d)}
+.clp-quiz__pie-legend{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.clp-quiz__pie-legend li{display:flex;align-items:center;gap:10px;font-weight:750}
+.clp-quiz__pie-legend strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.clp-quiz__pie-swatch{width:13px;height:13px;flex:0 0 13px;border-radius:4px}
+.clp-quiz__pie-swatch--correct{background:var(--aqua-deep,#087eb5)}
+.clp-quiz__pie-swatch--incorrect{background:#e5a34b}
+html[data-theme="dark"] .clp-quiz__pie-panel{background:var(--surface,#10243e)}
+html[data-theme="dark"] .clp-quiz__pie-total{background:var(--surface,#10243e);color:var(--text,#f4f8fc)}
+@media(max-width:520px){.clp-quiz__pie-panel{grid-template-columns:1fr;gap:16px}.clp-quiz__pie{width:160px}.clp-quiz__pie-legend{max-width:260px;width:100%;margin:auto}}
