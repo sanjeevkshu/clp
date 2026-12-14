@@ -11,7 +11,7 @@ Add two reusable, configuration-driven capabilities to the existing Jekyll/GitHu
 1. **CLP Video Banner** — responsive, accessible video presentation using externally hosted media.
 2. **CLP Quiz & Learner Insights** — category/article-linked assessment with individual analytical reporting and an optional, governed external industry benchmark.
 
-These extend CLP's established formats: CLP Decodes, CLP Perspectives, CLP Master Class, CLP Applied, CLP Challenge Lab and CLP Conversations. They must use existing layouts, design tokens, content authoring, editorial approval, SEO/AEO/GEO practices and PR/preview/release lifecycle. Do not create an alternate CMS, duplicate article bodies, or require analytics/benchmark services to complete a quiz.
+These extend CLP's six established content streams: CLP Decodes, CLP Perspectives, CLP Master Class, CLP Applied, CLP Challenge Lab and CLP Conversations. Quiz experiences belong to CLP Conversations and are discovered through /learn/conversations/; each published quiz has its own article route underneath that path. They must use existing layouts, design tokens, content authoring, editorial approval, SEO/AEO/GEO practices and PR/preview/release lifecycle. Do not create an alternate CMS, duplicate article bodies, or require analytics/benchmark services to complete a quiz.
 
 ## 2. Shared architecture principles
 
@@ -337,3 +337,12 @@ Do not make benchmark integration a prerequisite for the quiz MVP.
 - Confirm pilot content sequencing and editorial approval for each quiz.
 - Benchmark source selection and whether a genuinely comparable measure exists.
 - Whether aggregate quiz completion measurement is needed beyond existing consented analytics.
+
+
+## CLP Conversations publication surface
+
+- Stream landing: `/learn/conversations/`.
+- First quiz article: `/learn/conversations/ai-agents-foundations/`, mapped to canonical source article `/learn/ai-agents/`.
+- The landing page presents published quiz articles as cards. Each quiz article uses the shared quiz component in fixed-quiz mode through the registry's stable quiz ID.
+- Both pages author the reusable video banner through page front matter. A supplied poster is mandatory; video sources are optional. Native muted autoplay is attempted only when an approved source exists and reduced motion is not requested. On media error or autoplay rejection, the video is hidden and the poster remains visible.
+- Validate both route previews independently before approval.
