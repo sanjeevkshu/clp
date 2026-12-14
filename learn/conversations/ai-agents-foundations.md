@@ -9,7 +9,7 @@ video_banner:
   enabled: true
   media:
     mode: native
-    poster: /assets/images/clp-ai-agents-quiz-hero.webp
+    poster: /assets/images/clp-ai-agents-quiz-hero.png
     posterAlt: Young learner exploring an AI workflow with a mentor in a contemporary learning space
     sources: []
   playback:
@@ -35,7 +35,7 @@ video_banner:
 <article class="prose learning-article">
   <p class="card-kicker">YOUR LEARNING CHECKPOINT</p>
   <h2>Put the foundations into practice</h2>
-  <p class="article-lede">Work through ten questions that move from foundational ideas to practical judgement. Each answer includes an explanation, and an optional hint is available when you need a nudge.</p>
+  <p class="article-lede">Work through ten questions that move from foundational ideas to practical judgement. Each answer includes a clear explanation. At the end, review your score, topic-wise understanding and recommended next steps.</p>
   <div class="article-cta-group">
     <a class="content-button content-button-secondary" href="{{ '/learn/ai-agents/' | relative_url }}">Read the AI Agents learning article</a>
     <a class="content-button content-button-secondary" href="{{ '/learn/conversations/' | relative_url }}">Back to CLP Conversations</a>
