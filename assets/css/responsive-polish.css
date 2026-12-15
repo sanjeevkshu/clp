@@ -534,7 +534,8 @@ body.home-page > .site-footer {
     font-weight: 550;
   }
   html[data-theme="light"] .site-header > .site-nav > a:not(.button),
-  html[data-theme="light"] .site-header > .site-nav .nav-group > a {
+  html[data-theme="light"] .site-header > .site-nav .nav-group > a,
+  html[data-theme="light"] .site-header > .site-nav .nav-group .nav-submenu > a {
     color: #10243e !important;
   }
   html[data-theme="dark"] .site-header > .site-nav > a:not(.button),
