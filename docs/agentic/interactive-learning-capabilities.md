@@ -141,7 +141,7 @@ Governance:
 
 ## 5. JSON data contracts
 
-Suggested paths, to be reconciled with current Jekyll conventions during implementation:
+Current implementation paths (verified in this PR):
 
     _data/quiz/registry.json
     _data/quiz/categories.json

@@ -47,3 +47,7 @@ Current reusable patterns include shared header/footer/layout, learning-resource
 - Prefer semantic HTML and static generation until a documented requirement justifies a more complex runtime.
 - Any future dynamic service must document data flow, ownership, trust boundaries, secrets, failure modes, privacy, and fallback behavior.
 - Do not claim agentic functionality exists on the public website merely because the development workflow uses AI agents.
+
+## Structured quiz content and runtime publication
+
+Quiz definitions are authored in _data/quizzes/ (registry plus one versioned JSON file per quiz). Jekyll's _data directory is a source-only authoring location and is not assumed to be browser-accessible. The build explicitly copies and validates those files into the generated assets/data/quiz/ directory, preserving existing runtime URLs used by the quiz JavaScript. The same publication step runs for production builds, PR validation builds and the trusted PR-preview publisher, using the source checkout corresponding to each build. Pages pass only a stable quiz_id to the shared include; the include owns the generated registry URL. See [quiz authoring guidelines](../authoring/quiz-authoring-guidelines.md) and the [interactive learning contract](interactive-learning-capabilities.md).

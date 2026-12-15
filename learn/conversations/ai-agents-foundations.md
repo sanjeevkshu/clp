@@ -42,4 +42,4 @@ video_banner:
   </div>
   <p>This is a formative learning experience, not a certificate or formal assessment. Your answers and score are processed in this browser and are not sent as answer-level analytics.</p>
 </article>
-{% include quiz.html data="/assets/data/quiz/registry.json" quiz_id="ai-agents-foundations" kicker="CLP CONVERSATIONS" title="AI Agents: Foundations" description="Ten questions. Submit as you go. Results and insights at the end." %}
+{% include quiz.html quiz_id="ai-agents-foundations" kicker="CLP CONVERSATIONS" title="AI Agents: Foundations" description="Ten questions. Submit as you go. Results and insights at the end." %}

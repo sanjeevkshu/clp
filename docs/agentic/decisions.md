@@ -1,3 +1,11 @@
+## 2026-12-15 — Central quiz authoring data with generated runtime assets
+
+- **Status:** Proposed in the content-architecture PR; source layout and current runtime contract verified against the post-PR-36 master revision. Merge and production publication remain pending.
+- **Decision:** Make _data/quizzes/ the single authoring source for the quiz registry and per-quiz JSON records. During production, PR-validation and trusted preview builds, explicitly copy those records to generated assets/data/quiz/ and validate that runtime copies exactly match their source. Keep public runtime URLs stable. Quiz pages pass only a stable quiz_id; the shared include owns the registry URL.
+- **Rationale:** Jekyll's data directory is appropriate for repository-managed structured content but is not itself a public asset path. Build-time publication separates authoring from browser delivery without introducing a CMS, API or runtime dependency.
+- **Consequences:** New quiz content is authored only under _data/quizzes/; generated assets/data/quiz/ files must not be edited directly. Current pilot constraints remain ten questions, four options, ID-based answer keys, shuffled options, and varied authored correct-answer positions. Standalone quizzes explicitly set article fields to null. The authoring guide is the canonical editorial and validation reference.
+- **Evidence / open work:** Current runtime fetches /assets/data/quiz/registry.json and resolves sibling quiz files. This PR adds a shared include default, source-to-runtime publishing in both Pages workflows, and a validator. Confirm exact-SHA CI and published PR preview before merge; no production release is implied by this decision.
+
 ## 2026-10-29 — Public aggregate webmaster dashboard and Google API federation
 
 - **Status:** Design and documentation implemented on PR #21 feature branch; PR is unmerged. Manual federation/access-validation workflow is committed but has not yet demonstrated real Google API access. Actual scheduled refresh/publication pipeline is not implemented.
