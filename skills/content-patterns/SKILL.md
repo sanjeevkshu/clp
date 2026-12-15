@@ -18,7 +18,8 @@ Writing or restructuring Markdown pages, YAML front matter, learning resources, 
 7. Learning articles need a secondary “Back to CLP Learn Library” button and a clear, relevant next step.
 8. Use `relative_url` for internal links and local assets.
 9. Check factual accuracy, source quality, reader value, accessibility, metadata, and rendered output.
-10. Update documentation and tests if a new content pattern is introduced.
+10. For quiz pages or question data, follow [CLP quiz authoring guidelines](../../docs/authoring/quiz-authoring-guidelines.md); author JSON in _data/quizzes/, reference only a stable quiz_id in pages, and never edit generated runtime JSON under assets/data/quiz/.
+11. Update documentation and tests if a new content pattern is introduced.
 
 ## Acceptance criteria
 - Content is specific, actionable, accurate, and aligned with CLP tone.

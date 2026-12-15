@@ -66,3 +66,7 @@ The shared header and footer use the approved dark/light Vriksha PNG pair and sw
 - [Privacy/security contract](public-analytics-dashboard.md) and [portable implementation skill](../../skills/public-analytics-dashboard/SKILL.md).
 
 The dashboard shell and manual federation validation workflow are merged to master; the owner reports the validation workflow now succeeds after the audience fix. The follow-on dashboard data refresh must be verified independently. The manual validation workflow is not the refresh pipeline. Verify the exact workflow run, credential-free tests, publication approval gate and first successful refresh before describing the dashboard as live.
+
+## Quiz authoring
+
+- [Quiz authoring guidelines](../authoring/quiz-authoring-guidelines.md) — canonical quiz data location, registry/page workflow, schema constraints, answer-key and option-shuffle rules, editorial review and validation.

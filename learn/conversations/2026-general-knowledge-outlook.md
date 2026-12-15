@@ -42,4 +42,4 @@ video_banner:
     <a class="content-button content-button-secondary" href="{{ '/learn/conversations/' | relative_url }}">Back to CLP Conversations</a>
   </div>
 </article>
-{% include quiz.html data="/assets/data/quiz/registry.json" quiz_id="2026-general-knowledge-outlook" kicker="CLP CONVERSATIONS" title="2026 General Knowledge & Strategic Outlook" description="Ten questions. One answer per question. Your results and topic-wise insights appear at the end." %}
+{% include quiz.html quiz_id="2026-general-knowledge-outlook" kicker="CLP CONVERSATIONS" title="2026 General Knowledge & Strategic Outlook" description="Ten questions. One answer per question. Your results and topic-wise insights appear at the end." %}

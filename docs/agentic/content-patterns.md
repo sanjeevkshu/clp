@@ -95,3 +95,7 @@ For every new page, verify that it is linked from the Learn library, has a uniqu
 - Sitemap generation must include eligible pages, media collection entries, and posts. Additions should be automatic rather than requiring manual URL duplication.
 - CTA labels should be short, specific, action-led, and destination-aware (for example, “Explore video”, “Browse media”, “Explore Learn”). Avoid verbose labels and generic “Click here” language.
 - A landing page may omit FAQs when they add no value. Never render an empty Common Questions/FAQ shell; when FAQs exist, they must use the shared accordion include.
+
+## Quiz page and data authoring
+
+Quiz question records and their registry are canonical structured content in _data/quizzes/; the generated site publishes browser-readable copies under assets/data/quiz/. A quiz page under learn/conversations/ references only a stable quiz_id through the shared include. Article mapping is optional: standalone quizzes use explicit null article fields and state in the page introduction that no reference article is required. Follow the [quiz authoring guidelines](../authoring/quiz-authoring-guidelines.md) for schema, answer-ID, option-shuffle, source provenance and review requirements.

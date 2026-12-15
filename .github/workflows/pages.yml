@@ -62,6 +62,7 @@ jobs:
           JEKYLL_ENV: production
         run: |
           bundle exec jekyll build --source "$GITHUB_WORKSPACE/production-source" --destination "$GITHUB_WORKSPACE/_site"
+          bash "$GITHUB_WORKSPACE/production-source/scripts/publish-quiz-data.sh" "$GITHUB_WORKSPACE/production-source" "$GITHUB_WORKSPACE/_site"
       - name: Validate production site
         if: github.event_name != 'pull_request'
         run: |
@@ -71,6 +72,9 @@ jobs:
           test -f _site/assets/js/main.js
           test -f _site/assets/js/analytics-consent.js
           test -f _site/privacy/index.html
+          test -f _site/assets/data/quiz/registry.json
+          test -f _site/assets/data/quiz/ai-agents-foundations.json
+          test -f _site/assets/data/quiz/2026-general-knowledge-outlook.json
           grep -q 'data-analytics-enabled="true"' _site/index.html
           grep -q 'data-gtm-id="GTM-KQ49L3GG"' _site/index.html
           grep -q 'Privacy choices' _site/index.html
@@ -104,6 +108,7 @@ jobs:
           JEKYLL_ENV: preview
         run: |
           bundle exec jekyll build --source "$GITHUB_WORKSPACE/preview-source" --destination "$GITHUB_WORKSPACE/_preview_site" --baseurl "${{ steps.pages.outputs.base_path }}/previews/${{ steps.preview.outputs.slug }}"
+          bash "$GITHUB_WORKSPACE/preview-source/scripts/publish-quiz-data.sh" "$GITHUB_WORKSPACE/preview-source" "$GITHUB_WORKSPACE/_preview_site"
           printf 'User-agent: *\nDisallow: /\n' > "$GITHUB_WORKSPACE/_preview_site/robots.txt"
           preview_root="$GITHUB_WORKSPACE/_preview_site"
           node --check "$GITHUB_WORKSPACE/preview-source/assets/js/main.js"
@@ -131,6 +136,7 @@ jobs:
           test -f "$preview_root/assets/data/quiz/registry.json"
           test -f "$preview_root/assets/data/quiz/ai-agents-foundations.json"
           test -f "$preview_root/assets/data/quiz/2026-general-knowledge-outlook.json"
+          python3 "$GITHUB_WORKSPACE/preview-source/scripts/validate-quiz-data.py" --source-dir "$GITHUB_WORKSPACE/preview-source/_data/quizzes" --published-dir "$preview_root/assets/data/quiz"
           grep -qi 'CLP Conversations' "$preview_root/learn/conversations/index.html"
           grep -q 'data-quiz-id="ai-agents-foundations"' "$preview_root/learn/conversations/ai-agents-foundations/index.html"
           grep -q 'data-quiz-id="2026-general-knowledge-outlook"' "$preview_root/learn/conversations/2026-general-knowledge-outlook/index.html"
