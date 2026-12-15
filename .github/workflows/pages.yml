@@ -81,6 +81,8 @@ jobs:
           test -f _site/assets/images/clp-mark.svg
           test -f _site/assets/images/clp-home-hero.png
           grep -q 'id="site-nav"' _site/index.html
+          grep -q 'href="/learn/perspective/"' _site/index.html
+          grep -q 'href="/learn/conversations/"' _site/index.html
           grep -q 'id="home-latest"' _site/index.html
           grep -q 'id="home-pathways"' _site/index.html
           grep -q 'clp-hero-drift' _site/assets/css/styles.css
@@ -108,6 +110,8 @@ jobs:
           node --check "$GITHUB_WORKSPACE/preview-source/assets/js/analytics-consent.js"
           node --check "$GITHUB_WORKSPACE/preview-source/assets/js/clp-interactive-learning.js"
           test -f "$preview_root/index.html"
+          grep -q 'href="/previews/${{ steps.preview.outputs.slug }}/learn/perspective/"' "$preview_root/index.html"
+          grep -q 'href="/previews/${{ steps.preview.outputs.slug }}/learn/conversations/"' "$preview_root/index.html"
           test -f "$preview_root/learn/conversations/index.html"
           test -f "$preview_root/learn/conversations/ai-agents-foundations/index.html"
           test -f "$preview_root/learn/conversations/2026-general-knowledge-outlook/index.html"
