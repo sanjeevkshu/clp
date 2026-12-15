@@ -482,7 +482,8 @@ body.home-page > .site-footer {
     gap: 4px !important;
   }
   .site-header > .site-nav > a:not(.button),
-  .site-header > .site-nav .nav-group > a {
+  .site-header > .site-nav .nav-group > a,
+  .site-header > .site-nav .nav-group .nav-submenu > a {
     display: flex !important;
     align-items: center;
     width: 100%;
@@ -507,10 +508,26 @@ body.home-page > .site-footer {
   .site-header > .site-nav .nav-group > a:first-child {
     font-weight: 750;
   }
-  .site-header > .site-nav .nav-group > .nav-subitem {
-    margin: 0 0 2px 12px;
-    width: calc(100% - 12px);
-    padding-left: 22px !important;
+  .site-header > .site-nav .nav-group > .nav-submenu {
+    display: flex !important;
+    position: static !important;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .site-header > .site-nav .nav-group .nav-submenu > .nav-subitem {
+    display: flex !important;
+    position: static !important;
+    margin: 0 0 2px;
+    width: 100%;
+    padding: 10px 12px 10px 22px !important;
     border-left: 3px solid #078b9e;
     border-radius: 0 9px 9px 0;
     font-size: .94rem !important;
@@ -521,13 +538,16 @@ body.home-page > .site-footer {
     color: #10243e !important;
   }
   html[data-theme="dark"] .site-header > .site-nav > a:not(.button),
-  html[data-theme="dark"] .site-header > .site-nav .nav-group > a {
+  html[data-theme="dark"] .site-header > .site-nav .nav-group > a,
+  html[data-theme="dark"] .site-header > .site-nav .nav-group .nav-submenu > a {
     color: #f2fbff !important;
   }
   html[data-theme="light"] .site-header > .site-nav > a:not(.button):hover,
   html[data-theme="light"] .site-header > .site-nav > a:not(.button):focus-visible,
   html[data-theme="light"] .site-header > .site-nav .nav-group > a:hover,
-  html[data-theme="light"] .site-header > .site-nav .nav-group > a:focus-visible {
+  html[data-theme="light"] .site-header > .site-nav .nav-group .nav-submenu > a:hover,
+  html[data-theme="light"] .site-header > .site-nav .nav-group > a:focus-visible,
+  html[data-theme="light"] .site-header > .site-nav .nav-group .nav-submenu > a:focus-visible {
     color: #064e63 !important;
     background: #dff7fb !important;
     outline-color: #087f8c;
@@ -535,7 +555,9 @@ body.home-page > .site-footer {
   html[data-theme="dark"] .site-header > .site-nav > a:not(.button):hover,
   html[data-theme="dark"] .site-header > .site-nav > a:not(.button):focus-visible,
   html[data-theme="dark"] .site-header > .site-nav .nav-group > a:hover,
-  html[data-theme="dark"] .site-header > .site-nav .nav-group > a:focus-visible {
+  html[data-theme="dark"] .site-header > .site-nav .nav-group > a:focus-visible,
+  html[data-theme="dark"] .site-header > .site-nav .nav-group .nav-submenu > a:hover,
+  html[data-theme="dark"] .site-header > .site-nav .nav-group .nav-submenu > a:focus-visible {
     color: #ffffff !important;
     background: #123a58 !important;
     outline-color: #65e8f5;
