@@ -55,17 +55,30 @@ jobs:
         run: |
           slug="$(printf '%s' "$BRANCH_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g')"
           bundle exec jekyll build --source "$GITHUB_WORKSPACE/preview-source" --destination "$GITHUB_WORKSPACE/_preview_site" --baseurl "$PREVIEW_BASE_PATH/previews/$slug"
+          # The workflow_run executes from master, so explicitly publish the
+          # quiz data using the script from the exact PR source checkout.
+          if [[ -f "$GITHUB_WORKSPACE/preview-source/scripts/publish-quiz-data.sh" ]]; then
+            bash "$GITHUB_WORKSPACE/preview-source/scripts/publish-quiz-data.sh" "$GITHUB_WORKSPACE/preview-source" "$GITHUB_WORKSPACE/_preview_site"
+          fi
           mkdir -p "$GITHUB_WORKSPACE/_site/previews/$slug"
           cp -a "$GITHUB_WORKSPACE/_preview_site/." "$GITHUB_WORKSPACE/_site/previews/$slug/"
           printf 'User-agent: *\nDisallow: /\n' > "$GITHUB_WORKSPACE/_site/previews/$slug/robots.txt"
+          preview_root="$GITHUB_WORKSPACE/_site/previews/$slug"
           test -f "$GITHUB_WORKSPACE/_site/index.html"
           test -f "$GITHUB_WORKSPACE/_site/assets/js/main.js"
           test -f "$GITHUB_WORKSPACE/_site/assets/css/styles.css"
-          test -f "$GITHUB_WORKSPACE/_site/previews/$slug/index.html"
+          test -f "$preview_root/index.html"
+          if [[ -f "$preview_root/learn/conversations/2026-general-knowledge-outlook/index.html" ]]; then
+            test -s "$preview_root/assets/data/quiz/registry.json"
+            test -s "$preview_root/assets/data/quiz/ai-agents-foundations.json"
+            test -s "$preview_root/assets/data/quiz/2026-general-knowledge-outlook.json"
+            grep -q 'data-quiz-src="/previews/' "$preview_root/learn/conversations/2026-general-knowledge-outlook/index.html"
+            grep -q 'data-quiz-id="2026-general-knowledge-outlook"' "$preview_root/learn/conversations/2026-general-knowledge-outlook/index.html"
+          fi
           grep -q 'id="site-nav"' "$GITHUB_WORKSPACE/_site/index.html"
           grep -q 'id="home-pathways"' "$GITHUB_WORKSPACE/_site/index.html"
-          grep -q 'name="robots" content="noindex,nofollow"' "$GITHUB_WORKSPACE/_site/previews/$slug/index.html"
-          echo "Validated production plus noindex-protected preview from exact PR revision: /previews/$slug/"
+          grep -q 'name="robots" content="noindex,nofollow"' "$preview_root/index.html"
+          echo "Validated production plus quiz-enabled, noindex-protected preview from exact PR revision: /previews/$slug/"
 
       - name: Upload validated combined site for Pages
         uses: actions/upload-pages-artifact@v3
@@ -107,12 +120,17 @@ jobs:
           echo "Checking published preview at $base"
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error --location "${base}index.html" -o /tmp/clp-preview-index.html; then
-              if grep -q 'name="robots" content="noindex,nofollow"' /tmp/clp-preview-index.html; then
-                echo "Published preview is reachable and retains noindex protection."
-                exit 0
+              grep -q 'name="robots" content="noindex,nofollow"' /tmp/clp-preview-index.html
+              if curl --fail --silent --show-error --location "${base}learn/conversations/2026-general-knowledge-outlook/index.html" -o /tmp/clp-quiz-page.html; then
+                curl --fail --silent --show-error --location "${base}assets/data/quiz/registry.json" -o /tmp/clp-quiz-registry.json
+                curl --fail --silent --show-error --location "${base}assets/data/quiz/2026-general-knowledge-outlook.json" -o /tmp/clp-quiz-data.json
+                grep -q 'data-quiz-id="2026-general-knowledge-outlook"' /tmp/clp-quiz-page.html
+                python3 -c 'import json; r=json.load(open("/tmp/clp-quiz-registry.json")); q=json.load(open("/tmp/clp-quiz-data.json")); assert any(x["quizId"] == "2026-general-knowledge-outlook" and x["quizFile"] == "2026-general-knowledge-outlook.json" for x in r["quizzes"]); assert q["quizId"] == "2026-general-knowledge-outlook" and len(q["questions"]) == 10'
+                echo "Published preview and General Knowledge quiz page, registry and JSON are reachable and consistent."
+              else
+                echo "Published preview is reachable and noindex-protected; this PR has no General Knowledge quiz page."
               fi
-              echo "Preview is reachable, but expected noindex protection is missing."
-              exit 1
+              exit 0
             fi
             echo "Preview not reachable yet (attempt $attempt/18); retrying in 10 seconds."
             sleep 10
