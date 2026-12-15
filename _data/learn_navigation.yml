@@ -1,0 +1,7 @@
+# Learn submenu registry.
+# Add each top-level Learn child page here; keep public paths under /learn/<slug>/.
+# The desktop dropdown and compact navigation both consume this list.
+- label: CLP Perspective
+  url: /learn/perspective/
+- label: CLP Conversations
+  url: /learn/conversations/
